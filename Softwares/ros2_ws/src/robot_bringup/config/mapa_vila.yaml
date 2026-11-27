@@ -1,0 +1,62 @@
+# Mapa "vila": dois T e um X (05/10/2026) -- pista para o MAPEAMENTO.
+#
+# Aqui este arquivo e a VERDADE: o gemeo desenha a pista e as marcas por
+# ele e o mapeamento (scripts/mapeia.py) e conferido contra ele. O robo
+# nao le este arquivo para explorar -- monta o proprio mapa.
+#
+# Coordenadas em metros, no chao; x para a direita da planta, y para cima.
+# Mesma linha do laboratorio (faixa clara de 20 mm entre fitas pretas de
+# 19 mm); quinas secas de 90 graus; juncoes a 90 graus.
+#
+#            (0,1,6)----------(1,2,1,6)        (2,4,1,6)--(3,0,1,6)
+#               |                 |                |           |
+#   T1 (0,0,8) -+------ b1 ------ X ----- c1 ------+- T2       |
+#               |             (1,2,0,8)        (2,4,0,8)       |
+#               |                 |                |           |
+#               |             (1,2,0,0)--------(2,4,0,0)       |
+#               |                                              |
+#            (0,-0,4)-------------------------------------(3,0,-0,4)
+#
+# T1: barra vertical (b2 em cima, a embaixo), perna b1 para a direita.
+# T2: barra vertical (a em cima, c2 embaixo), perna c1 para a esquerda.
+# X:  b1 a esquerda, c1 a direita, b2 em cima, c2 embaixo.
+# Quinas a 0,8 m ou mais das juncoes. Ocupa 3,0 x 2,0 m.
+nome: vila
+descricao: dois T e um X; 5 trechos, 5 marcas
+
+cruzamentos:
+  T1: [0.0, 0.8]
+  X: [1.2, 0.8]
+  T2: [2.4, 0.8]
+
+# Cada trecho liga duas juncoes: o primeiro e o ultimo ponto sao os
+# centros delas. O sentido "+" e do primeiro para o ultimo.
+trechos:
+  b1: [[0.0, 0.8], [1.2, 0.8]]
+  c1: [[1.2, 0.8], [2.4, 0.8]]
+  b2: [[1.2, 0.8], [1.2, 1.6], [0.0, 1.6], [0.0, 0.8]]
+  c2: [[1.2, 0.8], [1.2, 0.0], [2.4, 0.0], [2.4, 0.8]]
+  a: [[0.0, 0.8], [0.0, -0.4], [3.0, -0.4], [3.0, 1.6], [2.4, 1.6], [2.4, 0.8]]
+
+# MARCAS: quadrados de 6 x 6 cm, centro a 10 cm do centro da linha, numa
+# reta longe de quinas e juncoes. Uma por trecho, todas diferentes inclusive
+# lidas ao contrario (sem "RR": nao diria o sentido).
+# 'leitura' = (cor a esquerda, cor a direita) de quem anda no sentido "+".
+marca_lado_m: 0.06
+marca_afastamento_m: 0.10
+marcas:
+  b1: {s: 0.6, leitura: "-R"}
+  c1: {s: 0.6, leitura: "-G"}
+  b2: {s: 1.4, leitura: "-B"}
+  c2: {s: 1.4, leitura: "RB"}
+  a: {s: 2.7, leitura: "GR"}
+
+# Pontos de destino: trecho e distancia (m) do inicio do trecho.
+objetivos:
+  A: {trecho: a, s: 4.2}     # (3,0; 0,4) lado direito
+  B: {trecho: b2, s: 1.4}    # (0,6; 1,6) em cima a esquerda
+  C: {trecho: c2, s: 1.6}    # (2,0; 0,0) embaixo, entre X e T2
+  D: {trecho: b1, s: 0.3}    # (0,3; 0,8) logo depois de T1
+
+# Largada do gemeo (x, y, yaw em graus): embaixo, andando para a direita.
+largada: [0.6, -0.4, 0.0]

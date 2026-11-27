@@ -1,0 +1,88 @@
+   0.0 s    0.00 m  partindo; explorando ate percorrer todos os ramos
+   1.5 s    0.29 m  marca -R nova em (0.31, -0.00)
+   4.0 s    0.64 m    seguidor: RECOVERING
+   5.6 s    0.77 m  faixa que andava junto com o robo (reflexo?) ignorada
+  11.0 s    1.53 m  J1 nova (T_barra) em (1.08, -0.78)
+  11.0 s    1.53 m  J1 (T_barra): reto
+  17.2 s    2.62 m  J2 nova (T_barra) em (1.08, -1.89)
+  17.2 s    2.62 m  trecho 1: J1 -> J2 (1.11 m, 0 marca(s))
+  17.2 s    2.62 m  J2 (T_barra): reto
+  21.3 s    3.10 m  quina (direita) ignorada
+  29.3 s    4.41 m  faixa que andava junto com o robo (reflexo?) ignorada
+  30.6 s    4.54 m  juncao vista so pela camera de cima (T_barra) a 4.59 m
+  30.6 s    4.54 m  J3 nova (T_barra) em (-0.34, -2.73)
+  30.6 s    4.54 m  trecho 2: J2 -> J3 (1.96 m, 0 marca(s))
+  30.6 s    4.54 m  J3 (T_barra): reto
+  31.1 s    4.61 m  faixa que andava junto com o robo (reflexo?) ignorada
+  34.6 s    5.01 m  quina (direita) ignorada
+  41.7 s    5.96 m  faixa que andava junto com o robo (reflexo?) ignorada
+  48.9 s    7.32 m  J4 nova (T_barra) em (-1.49, -0.74)
+  48.9 s    7.32 m  trecho 3: J3 -> J4 (2.82 m, 0 marca(s))
+  48.9 s    7.32 m  J4 (T_barra): reto
+  51.2 s    7.73 m  marca -G nova em (-1.46, -0.37)
+  54.8 s    8.20 m  quina (direita) ignorada
+  62.0 s    9.28 m  J5 nova (T_barra) em (-0.15, 0.03)
+  62.0 s    9.28 m  trecho 4: J4 -> J5 (1.97 m, 1 marca(s))
+  62.0 s    9.28 m  J5 (T_barra): reto
+  64.7 s    9.91 m  marca -R revista: pose corrigida 0.16 m
+  67.3 s   10.27 m    seguidor: RECOVERING
+  69.0 s   10.38 m  faixa que andava junto com o robo (reflexo?) ignorada
+  74.6 s   11.14 m  J1 reconhecida (T_barra): pose corrigida 0.01 m, -0 graus
+  74.6 s   11.14 m  trecho 5: J5 -> J1 (1.74 m, 1 marca(s))
+  74.6 s   11.14 m  J1 (T_barra): esquerda
+  82.2 s   11.76 m    seguidor: RECOVERING
+  83.9 s   11.90 m  faixa que andava junto com o robo (reflexo?) ignorada
+  86.1 s   12.23 m  marca GR nova em (1.70, -1.31)
+  90.6 s   12.69 m    seguidor: RECOVERING
+  92.3 s   12.82 m  faixa que andava junto com o robo (reflexo?) ignorada
+  94.2 s   13.13 m    seguidor: RECOVERING
+  97.3 s   13.25 m  faixa que andava junto com o robo (reflexo?) ignorada
+  97.5 s   13.26 m  juncao vista so pela camera de cima (T_perna) a 13.31 m
+  97.5 s   13.26 m  J2 reconhecida (T_perna): pose corrigida 0.05 m, -11 graus
+  97.5 s   13.26 m  trecho 6: J1 -> J2 (2.24 m, 1 marca(s))
+  97.5 s   13.26 m  J2 (T_perna): reto
+ 105.3 s   14.22 m  J1 reconhecida (T_barra): pose corrigida 0.29 m, +21 graus
+ 105.3 s   14.22 m  J1 (T_barra): reto
+ 111.9 s   14.98 m    seguidor: RECOVERING
+ 113.5 s   15.09 m  quina (esquerda) ignorada
+ 116.3 s   15.48 m  marca R-: trecho 5, indo para J5 (pose corrigida 0.09 m)
+ 120.9 s   16.12 m  faixa que andava junto com o robo (reflexo?) ignorada
+ 121.1 s   16.14 m  juncao vista so pela camera de cima (T_barra) a 16.19 m
+ 121.1 s   16.14 m  J5 reconhecida (T_barra): pose corrigida 0.26 m, -9 graus
+ 121.1 s   16.14 m  J5 (T_barra): esquerda
+ 127.0 s   16.63 m  marca RG com o robo a 175 graus do sentido dela: ignorada
+ 132.9 s   17.80 m  marca RR nova em (-0.23, -1.51)
+ 138.9 s   18.89 m  J3 reconhecida (T_perna): pose corrigida 0.10 m, +0 graus
+ 138.9 s   18.89 m  trecho 7: J5 -> J3 (2.77 m, 1 marca(s))
+ 138.9 s   18.89 m  J3 (T_perna): direita
+ 144.7 s   19.31 m  faixa que andava junto com o robo (reflexo?) ignorada
+ 146.0 s   19.46 m  quina (direita) ignorada
+ 162.7 s   21.74 m  J4 reconhecida (T_barra): pose corrigida 0.08 m, +3 graus
+ 162.7 s   21.74 m  J4 (T_barra): esquerda
+ 168.5 s   22.11 m    seguidor: RECOVERING
+ 169.9 s   22.21 m  faixa que andava junto com o robo (reflexo?) ignorada
+ 183.5 s   23.74 m  faixa que andava junto com o robo (reflexo?) ignorada
+ 185.9 s   24.05 m  marca -B nova em (-1.20, 0.83)
+ 194.2 s   25.13 m  J6 nova (T_perna) em (-0.67, 0.02)
+ 194.2 s   25.13 m  trecho 8: J4 -> J6 (3.42 m, 1 marca(s))
+ 194.2 s   25.13 m  J6 (T_perna): direita
+ 209.4 s   26.61 m  J4 reconhecida (T_barra): pose corrigida 0.09 m, +7 graus
+ 209.4 s   26.61 m  J4 (T_barra): reto
+ 224.3 s   29.06 m  faixa que andava junto com o robo (reflexo?) ignorada
+ 227.5 s   29.16 m    seguidor: RECOVERING
+ 228.8 s   29.26 m  faixa que andava junto com o robo (reflexo?) ignorada
+ 230.9 s   29.46 m  INTERROMPIDO; mapa parcial em /home/bolt/ros2_ws/mapas/mapa_mapa091002.yaml
+ 231.0 s   29.46 m    J1 T (1.08, -0.78) ramos [+97, +7, -83]
+ 231.0 s   29.46 m    J2 T (1.08, -1.89) ramos [+89, -1, -91]
+ 231.0 s   29.46 m    J3 T (-0.34, -2.73) ramos [-1, +179, +89]
+ 231.0 s   29.46 m    J4 T (-1.49, -0.74) ramos [-94, +176, +86]
+ 231.0 s   29.46 m    J5 T (-0.15, 0.03) ramos [+173, -7, -97]
+ 231.0 s   29.46 m    J6 T (-0.67, 0.02) ramos [+85, -5?, +175?]
+ 231.0 s   29.46 m    trecho 1: J1 -> J2 1.11 m marcas []
+ 231.0 s   29.46 m    trecho 2: J2 -> J3 1.96 m marcas []
+ 231.0 s   29.46 m    trecho 3: J3 -> J4 2.82 m marcas []
+ 231.0 s   29.46 m    trecho 4: J4 -> J5 1.97 m marcas ['-G']
+ 231.0 s   29.46 m    trecho 5: J5 -> J1 1.74 m marcas ['-R']
+ 231.0 s   29.46 m    trecho 6: J1 -> J2 2.24 m marcas ['GR']
+ 231.0 s   29.46 m    trecho 7: J5 -> J3 2.77 m marcas ['RR']
+ 231.0 s   29.46 m    trecho 8: J4 -> J6 3.42 m marcas ['-B']

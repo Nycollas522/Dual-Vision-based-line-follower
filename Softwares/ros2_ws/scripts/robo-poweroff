@@ -1,0 +1,21 @@
+# Permite ao usuario do robo reiniciar a pilha ROS, reiniciar e desligar
+# a Raspberry pelo menu RASPBERRY do ESP32 -- sem senha e SEM dar sudo
+# irrestrito.
+#
+# Cortar a energia de um Pi ligado corrompe o cartao SD, e sem PC por perto
+# o menu do OLED e a unica interface. Estas regras deixam o pedido feito
+# no menu virar a acao certa.
+#
+# Escopo minimo de proposito: exatamente tres comandos, cada um com
+# exatamente estes argumentos. Nao da poder de mais nada.
+#
+# INSTALAR (uma vez):
+#   sudo install -m 440 ~/ros2_ws/scripts/robo-poweroff /etc/sudoers.d/robo-poweroff
+#   sudo visudo -c        # tem de responder "parsed OK"
+#
+# DESATIVAR: sudo rm /etc/sudoers.d/robo-poweroff
+# O firmware continua mandando o pedido, o Pi continua registrando no log,
+# e nada acontece.
+bolt ALL=(root) NOPASSWD: /sbin/shutdown -h now
+bolt ALL=(root) NOPASSWD: /sbin/reboot
+bolt ALL=(root) NOPASSWD: /usr/bin/systemctl --no-block restart robo

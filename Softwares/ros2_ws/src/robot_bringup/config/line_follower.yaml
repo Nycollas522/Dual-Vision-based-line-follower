@@ -1,0 +1,1262 @@
+# =====================================================================
+#  Seguidor de linha -- parametros
+# =====================================================================
+#
+#  Ordem de leitura recomendada:
+#    1. MEDIDAS  -> medir uma vez com regua, nunca mais mexer
+#    2. AJUSTE   -> os 6 parametros que resolvem 90% dos problemas
+#    3. o resto  -> so mexer com um sintoma na mao e a tabela de
+#                   diagnostico do relatorio aberta
+#
+#  Nada aqui esta em pixels: os erros sao em metros e radianos. Isso
+#  significa que mudar a resolucao da camera nao invalida os ganhos.
+#
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  CAMERA INFERIOR -- percepcao primaria do loop rapido
+# ---------------------------------------------------------------------
+line_perception_bottom:
+  ros__parameters:
+    image_topic: /cam_bottom/image_raw
+    output_namespace: /line
+    label: bottom
+
+    # FALSE desde 22/09/2026. O chassi novo remontou esta camera e a
+    # orientacao fisica mudou -- o valor antigo (true) passou a INVERTER
+    # uma imagem que ja estava certa.
+    #
+    # MEDIDO na imagem crua: o chassi do robo aparece na BORDA DE BAIXO.
+    # Ele esta fisicamente atras da camera (que fica 132 mm a frente do
+    # centro), entao a borda onde ele aparece e o PERTO. Perto embaixo e
+    # longe em cima e a orientacao que o detector espera -- logo, nao
+    # rotacionar.
+    #
+    # Atencao ao sintoma, porque ele engana: no rqt a imagem PARECE
+    # certa, e esta mesmo -- o rqt mostra /cam_*/image_raw, o sensor cru.
+    # A rotacao e aplicada depois, dentro do detector. So o debug_image
+    # revela o problema.
+    #
+    # Com a imagem invertida o sinal do erro lateral inverte junto: o
+    # controlador esterca para LONGE da linha em vez de buscar. Nao e
+    # degradacao, e divergencia.
+    rotate_180: false
+    # POLARIDADE DA PISTA. false = linha CLARA ladeada de fita preta
+    # (laboratorio). true = fita PRETA sobre piso claro (pista de casa).
+    # Troca ao vivo nas duas cameras: python3 ~/ros2_ws/logs/pista.py escura
+    linha_escura: false
+
+    # === MEDIDAS =====================================================
+    # MONTAGEM NOVA (10/09/2026): a camera aponta RETO PARA BAIXO, na
+    # frente do robo, sem avanco. Isso muda tudo nesta secao.
+    #
+    # A prova de que a vista e ortografica (sem perspectiva) esta na
+    # propria imagem: a fita mede a MESMA largura em todas as linhas --
+    # 0.681 / 0.684 / 0.664 / 0.664 / 0.667 do quadro, de cima a baixo.
+    # Com a montagem antiga, inclinada, a largura crescia com a
+    # distancia. (OBSOLETO desde 22/09/2026: o suporte angulado
+    # introduziu perspectiva, e width_near != width_far agora.)
+    #
+    # RECALIBRADO 10/09/2026 depois de levantar a camera para ~87mm.
+    # A fita de 20mm ocupa 23.0% dos 640px, logo o quadro cobre
+    # 20/0.230 = 87.1mm de chao (escala 7.4 px/mm). Como a largura do
+    # campo escala 1:1 com a altura nesta lente (~53 graus), isso
+    # confirma a altura medida com regua.
+    #
+    # Continua ortografica: o ajuste linear da largura ao longo da
+    # profundidade da 147.0px perto contra 146.1px longe -- 0.6%, menor
+    # que o residuo de 11.6px. Por isso width_near == width_far.
+    #
+    # A ROI cobre 399 linhas -> 54.5mm de profundidade (era 22.5mm).
+    #
+    # GANHO DE MARGEM, que era o problema critico da montagem a 30mm:
+    #   antes: 6.6mm de um lado, 3.5mm do outro
+    #   agora: 33.6mm dos DOIS lados
+    # O detector separa a linha do piso pelos flancos escuros; com 3.5mm
+    # qualquer desvio real apagava um flanco e a deteccao caia de uma vez.
+    #
+    # RECALIBRADO 22/09/2026, com o suporte ANGULADO PARA CIMA.
+    #
+    # A camera deixou de ser ortografica. Antes o campo era 83.9 mm
+    # constante em toda a profundidade; agora vai de 76.4 mm (perto) a
+    # 98.7 mm (longe) -- 29% de variacao, medida na imagem com residuo
+    # de 1.0%. Por isso width_near != width_far agora.
+    #
+    # PROFUNDIDADE, regua do operador, a partir do EIXO DIANTEIRO:
+    #   a imagem comeca 1 cm a frente do eixo e cobre 6-7 cm
+    # O YAML mede do CENTRO CINEMATICO, e o eixo dianteiro esta a 88 mm
+    # dele (entre-eixos 176), entao:
+    #   borda de baixo  88 + 10 = 98 mm
+    #   borda de cima   98 + 65 = 163 mm
+    #
+    # A base de profundidade subiu de 45.8 para 65 mm. Isso importa: a
+    # base e o que permite estimar o HEADING, e heading ruidoso degrada
+    # antecipacao e freio de curva.
+    #
+    # CORRIGIDO 27/09/2026: a regua foi medida da FRENTE DA CARCACA (cinta
+    # frontal, junto ao chao), que fica a 126,5 mm do centro pelo CAD -- nao
+    # do eixo (88 mm). Logo:
+    #   borda de baixo  126,5 + 10 = 136,5 mm
+    #   borda de cima   136,5 + 65 = 201,5 mm
+    # O modelo 3D preve 134 -> 201 mm para esta camera: bate em 2,5 mm (com
+    # +88 errava 36 mm). A base (65 mm) e as larguras nao mudam, entao o
+    # erro lateral e o heading nao mudam; muda lookahead_distance (0,098 ->
+    # ~0,14), que entra no ganho de orientacao agendado, na mira da cabeca
+    # e no controle novo. MESA (3 sementes x 120 s, laboratorio x2): erro
+    # do centro RMS 13,6 -> 11,4 mm, volta 50,6 -> 45,8 s com o controle
+    # atual; com o controle novo 8,9 -> 3,8 mm. CONFIRMAR NO ROBO: em
+    # /line/detection, lookahead_distance ~0,14 e line_width ainda ~20 mm.
+    depth_near_m: 0.1365
+    depth_far_m: 0.2015
+    #
+    # ELES ASSUMEM UMA FITA DE 2.0 cm. Meca a sua fita:
+    #   se ela tiver L cm, multiplique os width_* por (L / 2.0).
+    # Depois de ajustar, confira em /line/detection que line_width bate
+    # com a largura real -- e o proprio teste da calibracao.
+    # 0.0780 (era 0.0839). Com 0.0839 o detector reportava 21.50 mm
+    # para a fita de 20.0 -- 7% a mais, com desvio ZERO, entao vies e
+    # nao ruido. Nao e inclinacao da linha (o heading estava em 3 graus,
+    # que daria 0.14%): e BORRAMENTO da borda, o limiar pegando a
+    # transicao suave e engordando a fita.
+    #
+    # A correcao e escalar o campo por 20.0/21.50: o que precisa fechar
+    # e a largura REPORTADA, porque e dela que saem o termo de
+    # plausibilidade de largura e a escala do erro lateral em mm.
+    # Medidos na imagem pela fita de 20 mm, ja com a correcao de
+    # borramento (o limiar pega a transicao suave da borda e engorda a
+    # fita). Confira em /line/detection que line_width fica em 20.0 mm;
+    # e o proprio teste desta calibracao.
+    width_near_m: 0.0776
+    width_far_m: 0.1002
+    # Positivo se a camera esta montada a direita do eixo do robo.
+    # E aqui que se corrige o robo andar sempre "colado" num dos lados.
+    camera_x_offset_m: 0.0
+    # Largura real da fita da pista.
+    line_width_m: 0.020
+
+    # === Regiao analisada ============================================
+    # 0.0 = quadro inteiro. Com a camera apontada para baixo TODO o
+    # quadro e chao -- nao ha mais parede/bancada no topo para cortar,
+    # que era a razao do 0.12 da montagem antiga. E o intervalo de
+    # profundidade ja e curto (22.5mm): cortar reduziria ainda mais a
+    # base do ajuste de heading.
+    roi_top: 0.0
+    # O PROPRIO ROBO aparece na borda mais proxima. Depois do
+    # rotate_180 ele fica na BASE, entao o corte e por baixo.
+    #
+    # 1.00 desde 22/09/2026: com o suporte ANGULADO PARA CIMA o chassi
+    # SAIU DO QUADRO. O corte existia so por causa dele -- em 10/09 ele
+    # ocupava 131 linhas na base e o preto puxava o limiar de Otsu,
+    # derrubando as bandas de 5/5 para 3/5.
+    #
+    # Usando o quadro inteiro a confianca subiu de 0.772 para 0.878, e a
+    # base de profundidade de 45.8 para 65 mm.
+    #
+    # SE O SUPORTE SE MEXER DE NOVO, o sintoma sera este: bandas caindo
+    # com o contraste ainda alto. Ai confira a imagem de debug antes de
+    # mexer em qualquer numero.
+    roi_bottom: 1.00
+    # Largura de trabalho apos o downscale. Se o FPS cair, baixe para
+    # 128; se a linha ficar fina demais para ser detectada, suba p/ 200.
+    work_width: 160
+    # 5 bandas em 10 cm = uma amostra a cada 2 cm.
+    bands: 5
+
+    # === Robustez ====================================================
+    # Separacao minima linha/fundo. Suba se sombras estao virando linha;
+    # baixe se a linha some com pouca luz.
+    min_contrast: 25.0
+    # Guarda contra quadro uniforme (o Otsu sempre parte o histograma,
+    # ate numa parede lisa). NAO e o mecanismo que separa linha de piso:
+    # o piso desta pista tambem e claro, entao quem discrimina e o teste
+    # de flanco escuro abaixo.
+    max_white_fraction: 0.80
+    # A pista real e linha branca com fita PRETA dos dois lados sobre
+    # piso claro. Exigir que o candidato seja mais claro que os dois
+    # vizinhos imediatos e o que impede um pedaco de piso de ganhar.
+    flank_weight: 0.7
+    # Quanto a posicao do frame anterior pesa na escolha do candidato.
+    # E o que faz um reflexo grande perder para a linha verdadeira.
+    track_weight: 0.6
+    track_sigma: 0.25
+    track_memory: 6
+    # 0.45 (era 0.75). O termo de largura e uma gaussiana em log, entao
+    # 0.75 deixava uma banda 73% larga perder so 23% de peso. MEDIDO em
+    # 10/09/2026: uma banda com brilho de piso subindo em RAMPA ate a
+    # fita (sem flanco escuro) mediu 34.6mm no lugar de 20mm, entrou com
+    # score 0.662 e contaminou o heading em 0.67 graus. Agora que a
+    # calibracao acerta a largura real (20.1mm medidos contra 20), da
+    # para exigir mais: com 0.45 essa mesma banda cai para ~0.48 de peso.
+    # A inclinacao legitima (1/cos) ja e compensada em ideal_width_norm,
+    # entao apertar aqui nao penaliza curva de verdade.
+    line_width_tolerance: 0.45
+    min_band_score: 0.25
+    band_height: 0.10
+    open_kernel: 3
+    # ACHATAMENTO DE FUNDO -- razao sobre a largura esperada da linha.
+    #
+    # RELATADO E MEDIDO em 10/09/2026: esta camera pega um reflexo de luz
+    # e o piso ganha um GRADIENTE. No quadro capturado a mediana do piso
+    # cai de 151 (longe) para 106 (perto) -- 45 contagens -- mais 19 de
+    # inclinacao lateral, contra so 78 de contraste entre linha e piso.
+    # O Otsu que cada banda pediria ia de 168 (longe) a 131 (perto); o
+    # global saiu 155. Na banda distante o piso ao lado da fita (151)
+    # encostava no limiar e se FUNDIA com ela: a banda media 39.9mm em
+    # vez de 19.9mm, o termo de largura a matava, e a deteccao vivia em
+    # 4/5 bandas. Era esse o gargalo -- na ultima corrida "1 - confianca"
+    # era o MAIOR termo do freio (0.54 medio, p90 0.94).
+    #
+    # MEDIDO no mesmo quadro, com e sem: 4/5 -> 5/5 bandas, confianca
+    # 0.757 -> 0.869, heading -0.44 -> 0.00 graus (a banda inchada
+    # torcia o ajuste), largura e erro lateral INALTERADOS. Custo de
+    # CPU +0.26 ms sobre 6.71 (4%), medido intercalado.
+    #
+    # 3.0 e a folga sobre a linha inclinada: a 60 graus a varredura
+    # horizontal ve o DOBRO da largura, e a janela precisa superar isso
+    # ou o top-hat come a linha na curva.
+    background_kernel_ratio: 3.0
+    # DESLIGADA na montagem apontada para baixo. Testada DUAS vezes,
+    # em alturas diferentes, sempre pelo mesmo cruzamento: comparar o
+    # que o detector publica com um ajuste quadratico feito direto na
+    # imagem da MESMA cena.
+    #
+    #   camera a 30mm (base 22.5mm): detector +10.10 1/m, imagem -15.61
+    #   camera a 87mm (base 54.5mm): detector  +1.15 1/m, imagem  -0.67
+    #
+    # Levantar a camera reduziu o erro ~9x, mas os SINAIS continuam
+    # opostos, e o ajuste quadratico explica 0% do desvio que sobra de
+    # uma reta (0.883 contra 0.886 mm) -- ou seja, a linha e reta e as
+    # duas leituras sao erro em torno de zero.
+    #
+    # O que impede de religar nao e o ruido, e o VIES de ~1 1/m: ruido o
+    # filtro (curvature_filter_tau) tira, vies nao. Um vies de 1 1/m da
+    # 0.9*1.0*0.15 = 0.135 rad/s de giro espurio permanente, que o
+    # feedback lateral equilibra com 0.135/9.0 = 15mm de desvio -- o
+    # mesmo erro de regime que k_feedforward existe para eliminar.
+    #
+    # A antecipacao agora vem da MONTAGEM: a camera olha ~99mm a frente
+    # do centro (ver lookahead_distance), e o controlador desconta esse
+    # amortecimento sozinho em _ganho_de_heading.
+    curvature_enabled: false
+    min_bands_for_curvature: 4
+    max_curvature: 12.0
+    max_heading_for_curvature: 0.30
+    publish_compat_topics: true
+    # Cruzamento (faixa atravessada no quadro) -> LineDetection.crossing.
+    # So serve com crossing_policy no seguidor. Ver migo_gemeo/README.
+    crossing_enabled: false
+    # I. Curva/quina A FRENTE -> LineDetection.turn_side/turn_distance:
+    #    para onde a faixa foge da reta alem da ultima banda valida. So
+    #    serve com turn_ahead_enabled no seguidor. Mesa: vista em todas as
+    #    7 quinas do laboratorio e em todas as da pista teste, sem falso
+    #    positivo numa volta (1 quadro isolado perto do cruzamento).
+    turn_enabled: false
+    turn_min_offset_m: 0.03
+    turn_min_rows: 3
+    # J. Profundidade PINHOLE no lugar da interpolacao linear, com as
+    #    mesmas quatro medidas (achado 3 do migo_gemeo). Aqui a diferenca e
+    #    pequena (linear erra ate 4,6 mm no meio da ROI).
+    perspective: false
+
+# ---------------------------------------------------------------------
+#  CAMERA SUPERIOR -- preview, nunca referencia de direcao
+# ---------------------------------------------------------------------
+line_perception_front:
+  ros__parameters:
+    image_topic: /cam_front/image_raw
+    output_namespace: /line_front
+    label: front
+
+    # FALSE desde 22/09/2026, pelo mesmo motivo da inferior: o suporte
+    # em L que angulou esta camera para baixo mudou a orientacao fisica.
+    #
+    # MEDIDO na imagem crua, pela PERSPECTIVA -- que aqui existe e da
+    # uma prova independente. A largura da fita cresce de cima para
+    # baixo: 0, 0, 40, 49, 59, 66 px em seis faixas. Estreita e longe,
+    # larga e perto, entao o longe ja esta no topo e nao ha o que
+    # rotacionar. (As duas primeiras faixas dao zero porque a fita
+    # TERMINA ali -- o fim dela fica no topo do quadro.)
+    rotate_180: false
+    # POLARIDADE DA PISTA. false = linha CLARA ladeada de fita preta
+    # (laboratorio). true = fita PRETA sobre piso claro (pista de casa).
+    # Troca ao vivo nas duas cameras: python3 ~/ros2_ws/logs/pista.py escura
+    linha_escura: false
+
+    # RECALIBRADO 22/09/2026, depois de a camera ser angulada para baixo
+    # com um suporte em L. Ela passou a comecar muito mais perto.
+    #
+    # DUAS FONTES QUE CONCORDAM:
+    #   regua  -> 110 mm na borda de baixo; 530 mm de LARGURA no topo
+    #   imagem -> escalonamento da fita de 20 mm em 5 linhas
+    # O ajuste usa as duas (1/campo linear na linha, relacao projetiva).
+    # Elas divergem 7.5% so na borda extrema do quadro, compativel com
+    # distorcao leve de lente -- e essa borda fica FORA da ROI.
+    #
+    # Mapeamento resultante:
+    #     y=  0 -> 375 mm e 497 mm de largura
+    #     y= 96 -> 253 mm e 335 mm   (borda de cima da ROI)
+    #     y=480 -> 110 mm e 146 mm   (borda de baixo)
+    #
+    # POR QUE AS DUAS JUNTAS: profundidade e largura TEM de ser
+    # mutuamente consistentes, porque a geometria as combina -- a largura
+    # da o erro lateral, o espacamento em profundidade da o heading.
+    # Calibrar cada uma por uma fonte diferente garante que discordem, e
+    # o heading sai errado sem dar sintoma obvio.
+    #
+    # ARMADILHA DO CAMINHO: houve uma leitura intermediaria de "53 cm de
+    # profundidade ate a borda de cima". Ela nao sobreviveu ao
+    # cruzamento: com ela, o campo perto teria 71 mm, e aí uma fita de
+    # 20 mm ocuparia 181 px na imagem -- a imagem mostra 77. Nao era
+    # imprecisao, eram grandezas trocadas: os 53 cm sao LARGURA no topo,
+    # nao distancia. Sempre confira uma medida de regua contra a fita na
+    # imagem antes de grava-la.
+    # 0.198 (era 0.110): a referencia do operador e o EIXO DIANTEIRO,
+    # que fica a 88 mm do centro cinematico -- e o YAML mede do centro.
+    # A camera comeca a ver 11 cm a frente do eixo, logo 198 mm do
+    # centro. A leitura anterior tratava os 11 cm como se fossem do
+    # centro, e subestimava o lookahead em 88 mm.
+    #
+    # 27/09/2026 -- CORRIGIDO. A regua era da FRENTE DA CARCACA (cinta
+    # frontal, 126,5 mm a frente do centro pelo CAD), nao do eixo: 7,8 cm
+    # -> 0,2045. E o 0,253 de longe era de quando a ROI comecava na linha
+    # 96; com roi_top 0.05 a borda de cima fica a ~30 cm da carcaca
+    # (medido pelo usuario) -> 0,4265. Com 0,253 a base de profundidade
+    # encolhia e o heading da superior saia ~4-5x maior (os "50-75 graus
+    # nas quebras" e os "+14,7 graus numa reta"). Mesa, detector sobre
+    # poses conhecidas: RMS heading 24 -> 1,1 graus, lateral 6,8 -> 1,9 mm.
+    # Ver achado 2 no README do migo_gemeo. As larguras ja batiam.
+    depth_near_m: 0.2045
+    depth_far_m: 0.4265
+    # Medidos na imagem pela fita de 20 mm, nas bordas da ROI:
+    #     y=480 (perto) fita 77 px -> campo 166 mm
+    #     y= 96 (longe) fita 38 px -> campo 360 mm
+    # Confira em /line_front/detection que line_width fica perto de
+    # 20 mm; e o proprio teste desta calibracao.
+    # Do ajuste acima, ja com a correcao de borramento (20.0/22.23): sem
+    # ela o detector reportava 22.23 mm para a fita de 20.0 -- o limiar
+    # pega a transicao suave da borda e engorda a fita.
+    # Remedidos em 22/09/2026 junto com a inferior, com o achatamento
+    # de fundo ligado (ver background_kernel_ratio).
+    width_near_m: 0.1365
+    width_far_m: 0.3225
+    camera_x_offset_m: 0.0
+    line_width_m: 0.020
+
+    # Depois de desinverter, a pista ocupa a metade INFERIOR do quadro;
+    # acima disso e parede/bancada. Medido: com roi_top 0.45 a deteccao
+    # deu confianca 0.99 e 4/4 bandas.
+    # 0.20 (era 0.45). MEDIDO: a fita e legivel desde y=90, e a ROI
+    # comecava em y=216 -- jogavamos fora quase metade do que a camera
+    # ve, justamente a metade MAIS DISTANTE, que e o motivo de esta
+    # camera existir. O alcance da ROI vai de ~176 mm para ~300 mm.
+    # 0.05 (era 0.20): com o suporte atual a fita e legivel ate y=15.
+    roi_top: 0.05
+    roi_bottom: 1.00
+    work_width: 160
+    # 5 bandas dao margem: medido na pista, com 4 a banda mais distante
+    # falhava com frequencia e a curvatura (o preview de curva) nunca era
+    # calculada, porque exige min_bands_for_curvature bandas validas.
+    bands: 5
+
+    # A linha vista de longe e fina e de baixo contraste: os guardas
+    # precisam ser mais tolerantes que os da camera de baixo. O piso
+    # claro ocupa quase todo o quadro nesta camera, entao a fracao de
+    # branco precisa ser alta -- quem discrimina e o flanco escuro.
+    min_contrast: 18.0
+    max_white_fraction: 0.85
+    flank_weight: 0.7
+    track_weight: 0.5
+    track_sigma: 0.30
+    track_memory: 4
+    line_width_tolerance: 0.90
+    min_band_score: 0.20
+    band_height: 0.12
+    open_kernel: 3
+    # LIGADO desde 22/09/2026. Estava desligado porque em setembro a
+    # medicao mostrou que esta camera nao tinha gradiente de iluminacao.
+    # Mas o operador relatou perder a linha em PONTOS DE LUZ da pista, e
+    # e exatamente isso que o top-hat remove -- ele apaga qualquer
+    # variacao de fundo mais larga que a fita, seja gradiente ou reflexo
+    # localizado. Medido na cena atual: confianca 0.919 -> 0.942, custo
+    # +0.26 ms.
+    background_kernel_ratio: 3.0
+    min_bands_for_curvature: 4
+    max_curvature: 8.0
+    max_heading_for_curvature: 0.30
+    publish_compat_topics: true
+    # I. Curva/quina a frente (ver line_perception_bottom). LIGADO em
+    #    28/09/2026 para o freio pela quina vista (bloco T, ver turn_brake
+    #    no seguidor): numa quina seca o heading da superior fica ~0 e o
+    #    freio pelo preview nao age; o detector de curva ve o formato.
+    turn_enabled: true
+    turn_min_offset_m: 0.03
+    turn_min_rows: 3
+    # J. Profundidade pinhole. NESTA camera (40 graus) a linear erra ate
+    #    56 mm no meio da ROI; mesa: distancia da caixa +2 a +3 cm (longe
+    #    demais) com a linear, -2 cm com a pinhole e estas medidas. Ligar
+    #    ANTES do desvio de obstaculo.
+    perspective: false
+    # Obstaculo sobre a pista -> /line_front/obstacle (so com avoid_enabled
+    # no seguidor). A distancia sai da geometria acima (medida em 27/09;
+    # usar com perspective: true). 0.0 = usa depth_*/width_* acima.
+    obstacle_enabled: false
+    obstacle_depth_near_m: 0.0
+    obstacle_depth_far_m: 0.0
+    obstacle_width_near_m: 0.0
+    obstacle_width_far_m: 0.0
+
+# ---------------------------------------------------------------------
+#  CONTROLADOR + SUPERVISOR
+# ---------------------------------------------------------------------
+line_follower_node:
+  ros__parameters:
+    control_rate: 50.0
+    # Alarme: ao entrar em SAFE_STOP (desistiu de achar a linha -- objeto
+    # tapando, fora da pista, fim de linha) o buzzer apita em pulsos por
+    # este tempo (s); para se a linha voltar. 0 = desligado. Precisa do
+    # firmware de 29/09/2026 (BEEP sem bloquear).
+    alarme_safe_s: 10.0
+
+    # === AJUSTE: comece por estes seis ===============================
+    # 1. Velocidade em reta com linha limpa. Suba de 0.02 em 0.02.
+    # Com firmware novo quem manda e o PERFIL (mode_manager_node, no fim
+    # do arquivo); estes dois valem ate o perfil chegar. Iguais ao SUAVE.
+    v_max: 0.25
+    # 2. Velocidade no pior caso ainda seguindo (curva fechada, pouca
+    #    confianca). Se o robo trava em curva, este esta baixo demais.
+    v_min: 0.08
+    # 3. Ganho principal: rad/s por metro de erro lateral.
+    #    Oscila em reta -> baixe. Corta curva por dentro -> suba.
+    k_lateral: 9.0
+    # 4. Ganho de orientacao. E ele que faz o robo entrar alinhado na
+    #    curva em vez de so reagir ao deslocamento.
+    k_heading: 1.6
+    # 5. Erro lateral que ja justifica andar em v_min. Baixe para o
+    #    robo ficar mais cauteloso, suba para ele manter velocidade.
+    ref_lateral: 0.045
+    # 6. Curvatura que ja justifica v_min. E o freio de curva.
+    ref_curvature: 6.0
+    # 7. FREIO DE QUEBRA. Residuo do ajuste de reta que ja justifica
+    #    v_min. As quebras desta pista (medidas: picos de heading de
+    #    +46.7, -25.2 e +30.0 graus) nao sao curvas -- sao duas retas
+    #    anguladas, e o robo tem raio minimo de 16.5cm, entao o desvio
+    #    lateral R*(1/cos(D/2)-1) e OBRIGATORIO. O que da para melhorar
+    #    e o ATRASO: comecar a frear antes.
+    #
+    #    Por que nao usar so o heading: ele sobe em dois casos que pedem
+    #    coisas opostas -- quebra chegando (frear certo) e robo apenas
+    #    TORTO numa reta (frear so atrasa a recuperacao). O residuo e
+    #    ~zero no segundo caso, entao separa os dois.
+    #
+    #    CALIBRADO NA PISTA (10/09/2026), nao pela formula:
+    #      reta:   0.695 mm  (desvio 0.033)
+    #      quebra: 1.974 mm  (desvio 0.033)  -> 2.8x
+    #    2.0mm foi escolhido para o termo ficar INERTE na reta e cheio na
+    #    quebra: na reta ele da 0.35, abaixo do termo (1-confianca) que
+    #    ja vale ~0.58 ali -- e como os termos entram num max(), ele nao
+    #    freia a toa. Na quebra da 0.99.
+    #    Para recalibrar: ponha o robo com o vertice SOB a camera (uns
+    #    4-5cm a frente das rodas dianteiras) e leia fit_residual.
+    #    0.0 desliga o freio de quebra.
+    ref_residual: 0.0020
+
+    # === Direcao (fino) ==============================================
+    k_damping: 0.35
+    #
+    # k_feedforward: 0.90, restaurado perto do valor FISICO depois de
+    # filtrar a curvatura (curvature_filter_tau abaixo) -- que era
+    # exatamente a condicao que a versao anterior deste comentario
+    # pedia para poder subir o ganho de novo.
+    #
+    # POR QUE SUBIR: para percorrer um arco de curvatura kappa a
+    # velocidade v, a cinematica exige omega = v*kappa. Com k_ff < 1 o
+    # feedback tem que gerar o que falta, e um controlador sem integral
+    # so gera sinal MANTENDO ERRO:
+    #     e_regime = (1 - k_ff) * v * kappa / k_lateral
+    # Com k_ff=0.15, v=0.15 e kappa=1.06 (curva de raio 94cm medida na
+    # pista) isso da 15mm de offset permanente; numa curva de raio 33cm
+    # da 42mm. E o sintoma de "segue a linha mas fica paralelo a ela,
+    # nao em cima". Com k_ff=0.90 o offset cai para ~1.5mm e ~4mm.
+    #
+    # E NAO E SO ESTETICA -- ERA O QUE FAZIA PERDER A LINHA NA CURVA:
+    # a camera inferior ve apenas 3.8cm de largura na banda mais
+    # proxima, ou seja +-19mm. Comparando o offset de regime com esse
+    # limite fisico (v=0.15):
+    #     curva        k_ff=0.15   k_ff=0.90   limite da camera
+    #     raio 94cm      15.1mm       1.8mm      19mm  ok / ok
+    #     raio 50cm      28.3mm       3.3mm      19mm  PERDIA / ok
+    #     raio 33cm      42.9mm       5.1mm      19mm  PERDIA / ok
+    #     raio 25cm      56.7mm       6.7mm      19mm  PERDIA / ok
+    # Com 0.15, qualquer curva mais fechada que ~70cm de raio jogava a
+    # linha para fora do campo de visao -- o robo nao estava mal
+    # ajustado, estava geometricamente condenado a perder.
+    #
+    # HISTORICO: 0.85 sem filtro era instavel porque a curvatura crua
+    # salta (chegou a +4.36 1/m numa reta). O problema era o ruido, nao
+    # o conceito -- por isso a dupla filtro + ganho fisico.
+    k_feedforward: 0.90
+    # Constante de tempo do filtro da curvatura usada no feedforward.
+    # Subir se ainda houver tremor em curva; descer se a resposta a
+    # entrada de curva ficar lenta demais.
+    curvature_filter_tau: 0.15
+    # ATRASO DE TRANSPORTE DO FEEDFORWARD. A curvatura e ajustada numa
+    # janela A FRENTE (3.5 a 13.5 cm, centro ~8.5 cm), mas omega = v*kappa
+    # vale para a curvatura SOB o robo. MEDIDO NA PISTA (09/09/2026): em
+    # t=1.00s a curvatura ja marcava +0.45 e o wz ja virava a direita,
+    # mas o heading da linha ainda era +0.6 graus -- o robo estava na
+    # reta. Ele saiu por dentro (lat chegou a -34mm) e so entao o
+    # feedback puxou a esquerda: na pista isso se ve como "virou pra
+    # esquerda numa curva pra direita". Usar a leitura de (distancia /
+    # velocidade) segundos atras alinha o feedforward com o robo.
+    # 0.0 desliga o atraso.
+    curvature_eval_distance_m: 0.085
+    curvature_delay_max_s: 1.5
+    # AGENDAMENTO DO GANHO DE ORIENTACAO. Com k_heading fixo o
+    # amortecimento cai quando o robo acelera -- justamente na reta:
+    #   v=0.07 -> zeta 1.02   v=0.15 -> zeta 0.71   v=0.22 -> zeta 0.60
+    # Agendando k_heading = 2*zeta*sqrt(v*k_lateral) - k_damping*v o
+    # amortecimento fica constante. Nunca desce abaixo de k_heading,
+    # entao baixa velocidade fica exatamente como esta hoje.
+    heading_gain_scheduling: true
+    target_damping: 1.0
+    # PISO do ganho agendado. Sem ele o agendamento leva k_heading a ZERO
+    # em baixa velocidade, e como o erro e medido a ~115mm A FRENTE, o
+    # controlador anula o erro GIRANDO em vez de endireitar: estaciona em
+    # theta = k_lat*e/(k_lat*L + k_head). MEDIDO NA PISTA (10/09/2026):
+    # 10 graus torto com 20mm de offset, e o robo passou 50% do teste
+    # praticamente parado (vx=0.003) -- "andou quase que angulado".
+    # 1.0 limita isso a ~5 graus e so encosta abaixo de v ~ 0.13 m/s.
+    heading_gain_min: 1.0
+    derivative_tau: 0.08
+    # DE VOLTA a 0.55 (= 31.5 graus). Eu havia baixado para 0.30 para
+    # antecipar curva, e depois acrescentei o freio de QUEBRA pelo
+    # residuo -- que e o sinal especifico para isso -- mas esqueci de
+    # devolver a folga aqui. Ficaram os dois freios, e o generico
+    # dominava.
+    # MEDIDO NA PISTA (10/09/2026, bateria boa): com 0.30 o termo de
+    # heading media 0.93 (1.0 = v_min), contra 0.34 do lateral, 0.55 da
+    # confianca e 0.00 do residuo. Resultado: 73% do tempo comandando
+    # abaixo de 0.10 m/s, onde os motores entregam so 45-69% do pedido.
+    # O heading fica como freio de DESALINHAMENTO severo; quem antecipa
+    # quebra e ref_residual.
+    ref_heading: 0.55
+    wz_max: 2.5
+    wz_accel: 6.0
+
+    # === Limite cinematico do chassi =================================
+    # Vem do firmware (Config::K = halfL + halfW = 0.088 + 0.077) e da
+    # velocidade maxima de roda. NAO mexer sem trocar o chassi.
+    wheel_base_k: 0.165
+    wheel_max_mps: 0.70
+    # 1.0 permitiria a roda interna parar; 0.8 deixa margem para o robo
+    # nunca inverter uma roda, que e o que faz ele piruetar em vez de
+    # descrever a curva.
+    # 1.0 (era 0.80). MEDIDO NA PISTA (10/09/2026): nos dois momentos em
+    # que o robo perdeu a curva, o wz estava SATURADO neste limite --
+    # nao era falta de ganho, era o teto.
+    #
+    # O teto de giro sem inverter roda e arc_ratio*v/wheel_base_k, logo a
+    # curvatura MAXIMA do caminho e arc_ratio/wheel_base_k, CONSTANTE e
+    # independente da velocidade:
+    #     0.80 -> 4.85 1/m (raio 20.6cm)
+    #     1.00 -> 6.06 1/m (raio 16.5cm)
+    # Pelo heading medido (kappa = theta/L_head), a curva desta pista
+    # exige ate 4.6 1/m. Com 0.80 sobravam 5% de margem; com 1.00 sobram
+    # 32%.
+    #
+    # ATENCAO -- por que NAO passar de 1.0: em 1.0 a roda interna fica
+    # PARADA. Acima disso ela inverteria, e o robo pirueta em vez de
+    # descrever a curva. Este e o limite util.
+    #
+    # E DESACELERAR NAO SUBSTITUI ISTO: o teto cai junto com v, na mesma
+    # proporcao, entao o caminho possivel e o mesmo. Frear ajuda a
+    # corrigir heading em menos distancia, mas nao aperta a curva.
+    arc_ratio: 1.00
+
+    # === Rampas ======================================================
+    accel: 0.35
+    decel: 0.60
+
+    # === Perda de linha e recuperacao ================================
+    # Confianca acima disso: seguimento normal.
+    # 0.30 (era 0.45). MEDIDO NA PISTA com a montagem apontada para
+    # baixo: o robo passou 50% do teste com confianca abaixo do corte e
+    # vx=0.003 -- praticamente parado. E parado ele NAO consegue corrigir
+    # offset lateral, porque a dinamica e e_ponto = v*theta: com v=0 so
+    # sobra girar, e com o erro medido a 115mm A FRENTE ele gira ate por
+    # a mira na linha e fica TORTO. Foi o "andou quase que angulado".
+    #
+    # A montagem nova entrega menos bandas em curva por geometria (as
+    # distantes saem do quadro quando o heading cresce), entao exigir
+    # 0.45 mantinha o robo fora de FOLLOWING quase sempre. Baixar o
+    # limiar quebra o circulo: ele continua andando, e andando consegue
+    # se recentrar. confidence_min (0.15) segue barrando frame ruim.
+    confidence_ok: 0.30
+    # Abaixo disso a deteccao e ignorada por completo.
+    confidence_min: 0.15
+    # Idade maxima de uma deteccao. Cobre camera travada, nao so
+    # "nao detectou": se a camera parar de publicar, isso dispara.
+    #
+    # MEDIDO NESTE ROBO (795 ciclos, camera a 27 fps):
+    #   idade media 66 ms, p95 112 ms, MAXIMO 289 ms.
+    # O pipeline libcamera/camera_ros tem engasgos de ate ~230 ms entre
+    # frames. Com 0.20 s isso gerava COASTING espurio em 0.6% dos ciclos.
+    # 0.35 s cobre o jitter medido com folga e ainda detecta uma camera
+    # realmente travada em menos de meio segundo.
+    vision_timeout: 0.35
+    # Perda curta (sombra, um frame ruim): mantem a curva e desacelera.
+    # Pior caso de avanco as cegas = vision_timeout + coast_time, com a
+    # velocidade ja em rampa de descida: da menos de 6 cm, contra os
+    # 10 cm que a camera inferior enxerga a frente.
+    coast_time: 0.20
+    coast_speed_ratio: 0.5
+    # Perda confirmada: para de avancar e procura por ate 3 s.
+    recovery_time: 3.0
+    # 0,6 e nao 0,9: girando cego a 0,9 rad/s por ate recovery_time=3s o
+    # robo varre 155 graus e passa direto pela linha. Medido: um episodio
+    # de 2,95s a 0,89 rad/s em t=85,4s da corrida de 3min.
+    recovery_wz: 0.6
+    # Projeta a linha para decidir o LADO da busca, em vez de usar o
+    # erro lateral cru: em curva as bandas morrem por heading enquanto o
+    # lateral ainda e +3 a +5mm (ruido), e o robo girava para o lado
+    # errado. Ver o comentario em line_controller onde _last_side muda.
+    recovery_projection_m: 0.05
+    # Deteccoes seguidas exigidas para voltar a seguir depois de perder.
+    relock_frames: 3
+
+    # === Controle novo (27/09/2026, medido no gemeo/mesa) ============
+    # Cada chave abaixo foi medida no simulador de mesa (mesma percepcao,
+    # controlador e cabeca do robo, fisica e cameras calibradas contra as
+    # corridas de 24/09). CONFIRMAR NO ROBO, uma por corrida, na ordem da
+    # tabela "O que confirmar no robo" do README do migo_gemeo.
+    #
+    # A. LADO DA RECUPERACAO por evidencia DECISIVA (|linha projetada|
+    #    >= isto), e a mais recente vence (inferior x superior). Mesa:
+    #    SAFE_STOP 4 -> 0 em 6 corridas, recuperacao media 1,07 -> 0,58 s.
+    #    REPROVADA NO ROBO (28/09/2026, corrida_20260928_131237): 6 buscas
+    #    para a ESQUERDA (quinas todas a direita), uma virou SAFE_STOP;
+    #    sem ela (R-2, 0, 0b) 0 de 28 buscas erradas com a roda boa.
+    #    DESLIGADA: 0.0 = comportamento anterior. (O default do codigo
+    #    continua 0.010; o YAML manda.)
+    #    MAS A REPROVACAO ESTA CONFUNDIDA (reanalise dos 8 CSVs): a busca
+    #    para a esquerda aparece tambem SEM esta chave -- corrida B 10/18,
+    #    corrida D 7/21 -- e acompanha a VELOCIDADE de chegada: buscas
+    #    certas perdem a linha a 0,24 m/s (mediana, 61 casos), erradas a
+    #    0,12 m/s (30 casos). A corrida que a reprovou mudou 3 coisas (A,
+    #    pivo, gain 1.0) e chegava devagar. Testar A SOZINHA sobre 0b.
+    recovery_side_min_m: 0.0
+    # B. QUINA FECHADA: avanca ate o vertice e gira no lugar (CORNERING).
+    #    Mesa: recuperacoes 4 -> 0 por corrida, erro do centro RMS
+    #    14,2 -> 10,7 mm; cada pivo leva ~2 s.
+    corner_pivot_enabled: false
+    # C. vy (mecanum) para o erro do CENTRO. Mesa: RMS 10,7 -> 3,8 mm
+    #    (5,7 com o strafe a 50% de eficiencia). Ligar com 0.5.
+    vy_gain: 0.0
+    vy_max: 0.04
+    # D. Freio quando a SUPERIOR perde a linha e a inferior ainda ve
+    #    (quina > ~60 graus ou fim de linha a frente). Mesa: chega na quina
+    #    de 70 graus a 0,13 m/s em vez de 0,33.
+    preview_loss_brake: false
+    # F. Linha interrompida: atravessa reto por odometria (GAP) se a
+    #    superior ainda ve a linha a frente. Mesa: vao de 10 cm, SAFE_STOP
+    #    3 -> 0.
+    gap_crossing_enabled: false
+    # E. Busca em leque: com lado errado, inverte depois de girar isto
+    #    (graus) em vez de desistir. 120 na mesa; 0 = so recovery_time.
+    recovery_sweep_deg: 0.0
+    # G. Cruzamento: reto | esquerda | direita (precisa de crossing_enabled
+    #    na line_perception_bottom).
+    crossing_policy: reto
+    #    Acerto no fim do giro de juncao: para, gira e anda de lado ate a
+    #    linha ficar alinhada (<= 5 graus) e no centro (<= 6 mm) antes de
+    #    seguir. Robo real 08/10: saia com a linha a ate 28 mm de lado e 8
+    #    de 14 giros perderam a linha logo depois; mesa (vila, 3 seeds):
+    #    28-30 -> 3-5 mm na saida, giro depois da saida 10 -> 3 graus,
+    #    +0,8 s por giro. Desligado aqui; mapeia.py/navega.py ligam ao
+    #    vivo junto com o giro de juncao (liga_juncoes).
+    #    Giro de juncao so com a faixa do lado pedido em 2 quadros SEGUIDOS
+    #    da inferior (09/10 11:53: 1 quadro na curva do desvio antes da J1
+    #    girou 136 graus fora da juncao; 31 de 33 giros reais tiveram 3-12).
+    crossing_frames: 2
+    #    Giro de juncao pela juncao RASTREADA (rastreador.py: faixa parada no
+    #    chao pelas duas cameras), no lugar de crossing_frames e do giro pela
+    #    superior. CSVs reais 05-09/10: 152 de 157 giros tinham a juncao
+    #    confirmada no ponto do giro; a faixa que andava junto 0,3 m antes da J3
+    #    (15:32) nao. Desligado; navega.py/mapeia.py --rastreador liga.
+    crossing_tracker: false
+    crossing_tracker_start_m: 0.20
+    #    Chegando ja virado para o lado do giro, o giro minimo (70) desconta a
+    #    inclinacao da linha sob a inferior, ate 30 (09/10 12:05: J1 vinda do
+    #    desvio a 39 graus; bastavam ~51 e o minimo de 70 passou da t6).
+    crossing_min_rot_floor_deg: 30.0
+    #    Quina x juncao: com faixa de UM lado, o giro de juncao exige a
+    #    superior vendo a linha reta a frente (no T pela barra ela continua;
+    #    na quina nao). 09/10: 6 juncoes reais com 0,7-2,4 graus e conf
+    #    0,87-0,92; a quina antes da J4 com conf 0,03 / 35 graus; curvas do
+    #    desvio 17 e 37 graus. Desligado aqui; mapeia.py/navega.py ligam.
+    crossing_straight_check: false
+    crossing_straight_max_head_deg: 10.0
+    crossing_straight_max_lat_m: 0.05
+    crossing_align_enabled: false
+    crossing_align_head_deg: 5.0
+    crossing_align_lat_m: 0.006
+    crossing_align_frames: 3
+    crossing_align_timeout: 2.5
+    crossing_align_head_gain: 3.0
+    crossing_align_lat_gain: 2.0
+    crossing_align_vy_max: 0.06
+    crossing_align_vy_min: 0.04   # 08/10: 0,044 m/s andou, 0,022 travou
+    crossing_align_back_deg: 45.0 # linha saiu no acerto: gira de volta ate isto
+    #    Giro de juncao pela SUPERIOR quando a inferior nao ve a faixa (robo
+    #    real 08-09/10: a J3 chegando pela t2 nunca foi vista pela inferior
+    #    em 6 mapeamentos). A posicao da superior e corrigida pelo vies medido
+    #    na hora contra a inferior (real: +3,1 cm em 50 faixas). Mesa (vila,
+    #    inferior perdendo metade das faixas, 3 seeds): juncoes com ramo pedido
+    #    viradas 3 -> 6, passou reto 4 -> 0; centro no giro +3,6-3,9 cm (igual
+    #    ao disparo pela inferior). Desligado aqui; mapeia.py/navega.py ligam.
+    crossing_front_enabled: false
+    crossing_front_frames: 4
+    crossing_front_tol_m: 0.04
+    crossing_front_start_m: 0.12
+    crossing_front_max_giro_deg: 15.0
+    crossing_front_vies_max_m: 0.08
+    #    Seguir pela SUPERIOR com a inferior ofuscada (estado SUPERIOR; robo
+    #    real 09/10: laco de fora com confianca 0,29 -> 0,1 e a linha
+    #    centrada -> SAFE_STOP; parado 45 s no fim da corda com confianca 0;
+    #    a superior viu a linha 100% do tempo). Mesa (laboratorio, 3 manchas
+    #    de ofuscamento, 3 seeds): 4,5 m e SAFE_STOP -> 21-22 m, 0 SAFE;
+    #    centro a <= 3,8 mm da linha seguindo pela superior; sem manchas,
+    #    identico. Desligado aqui; mapeia.py/navega.py ligam.
+    preview_follow_enabled: false
+    preview_follow_speed: 0.08
+    preview_follow_max_m: 0.50
+    preview_follow_max_lat_m: 0.06
+    preview_follow_max_head_deg: 30.0
+    preview_follow_lost_s: 0.3
+    #    Parado (partida, SAFE_STOP) com a superior vendo a linha fora do
+    #    caminho: MIRA o ponto dela (gira ate ele estar a 15 graus da frente),
+    #    VAI ate ele (reto quando sai da vista) e, a inferior vendo a linha
+    #    cruzar inclinada, avanca ate o centro estar sobre ela e gira (como
+    #    no giro de juncao). Basta a superior com confianca 0,10 (09/10:
+    #    linha a -42 graus com 0,15). Mesa (laboratorio, largadas em que a
+    #    inferior nao ve a linha: 45 graus a 15 cm e 50 graus a 20 cm): parado
+    #    em IDLE -> seguindo, 3-15 mm da linha, 3 de 3; largadas em que a
+    #    inferior ja ve, identico. Nao mirando em 4 s ou 90 graus, SAFE_STOP.
+    preview_follow_turn_max_deg: 90.0
+    preview_follow_align_s: 4.0
+    preview_follow_conf_min: 0.10
+    preview_follow_aim_deg: 15.0
+    # H. Desvio de obstaculo pela superior (precisa de obstacle_enabled na
+    #    line_perception_front). Mesa: 0 colisoes em 3 corridas (com a
+    #    geometria antiga da superior o robo chegava devagar; com a medida
+    #    ele chega a 0,38 m/s e so para sem encostar com K e L abaixo).
+    avoid_enabled: false
+    # K. Re ate a folga depois de frear, antes de andar de lado: distancia
+    #    do centro ao nariz da camera (0,145 m no gemeo). 0.0 = sem re.
+    avoid_front_m: 0.0
+    # L. Freia ja no primeiro quadro com objeto (a confirmacao continua
+    #    valendo para o desvio). Mesa, pista teste com caixa, 3 corridas:
+    #    passos em colisao 414 -> 57 (so K) -> 0 (K + L), com J ligado.
+    avoid_prebrake: false
+
+    # === 27/09/2026, 2a rodada (geometria da superior medida) =========
+    # M. Lado da busca pela superior no referencial do CORPO (lateral e
+    #    heading descontando o pan; eixo do pan a head_pan_axis_x_m do
+    #    centro, CAD). Antes, abaixo de 8 graus de pan ele era ignorado:
+    #    mesa, pista teste, cabeca a +5,7 -> superior dizia "esquerda" com
+    #    a linha 21 mm a DIREITA no corpo; busca errada de 9,6 s.
+    #    Controle novo, 3 pistas: recuperacao media 4,6 -> 3,0 s.
+    preview_pan_compensation: false
+    head_pan_axis_x_m: 0.0957
+    # Papel velocidade com a cabeca girada (heading no corpo). REPROVADO
+    # na mesa: laboratorio 3 s mais lento por volta, sem ganho.
+    preview_speed_any_pan: false
+    # N. Curva vista a frente (precisa de turn_enabled nas cameras): decide
+    #    o lado da busca e, com corner_pivot_enabled, dispara o pivo com o
+    #    avanco MEDIDO ate ela. Mesa, controle novo, pista teste: 5-8
+    #    recuperacoes (ate 9,7 s, uma vez na contramao) -> 0 por corrida;
+    #    camera recuada: 6 -> 0; MEDIA: 3-4 -> 0. Laboratorio igual.
+    turn_ahead_enabled: true
+    turn_memory_m: 0.12
+    # Freio pela curva vista (pedido de freio; abaixo de 0.8 nao faz nada:
+    # e o limiar da memoria, brake_hold_min_severity). Na mesa (27/09)
+    # reprovado por deixar o laboratorio 15% mais lento. LIGADO em
+    # 28/09/2026 depois do freio ativo no firmware, bloco T: sem ele o
+    # robo chegava em quina seca a 0,31-0,34 m/s (superior sem heading) e
+    # uma busca errada virou SAFE (corrida 17:51); com ele (18:09) 0 SAFE,
+    # todas as perdas a 0,12-0,19 m/s, 0 buscas erradas, voltas ~13% mais
+    # lentas. Com turn_ahead_enabled a busca tambem usa o lado da curva.
+    turn_brake: 0.8
+    # Quina feita solta o freio do T (bloco S do chave.py, 01/10/2026):
+    # depois de o robo girar turn_release_deg desde que a superior viu a
+    # curva, a memoria de freio solta e essa curva nao pede mais freio.
+    # Sem isso o robo sai de TODA quina preso em 0,21 m/s por 0,5-0,8 m
+    # (39% da volta abaixo de 0,15 m/s nas corridas de 01/10). Mesa, pista
+    # seca, 3 sementes: voltas 43,6 -> 35,5 s com 20, 1as perdas iguais e
+    # so a 0,12 m/s, 0 SAFE; -14 a -20% com freio fraco, camera lenta,
+    # giro e deriva diferentes do modelo. 0 desliga.
+    # LIGADO em 05/10/2026 (laboratorio, 2 corridas, CADERNO_20261005):
+    # preso em 0,21 m/s 20% -> 6-7% do tempo; voltas 47,3 -> 40,7 e 43,9 s,
+    # melhor volta 38,8 s; todas as perdas a 0,12-0,14 m/s; 0 SAFE.
+    turn_release_deg: 20.0
+    # Filtro de Kalman da linha (LineKalman em line_controller.py; os
+    # kalman_* tem os padroes do no): previsao pela odometria, correcao
+    # pela camera inferior no instante do quadro. LIGADO em 01/10/2026,
+    # bloco K, com v_max 0.56: |lat| p90 da camera crua 14,2 -> 9,5 mm,
+    # reversoes de giro 7,4 -> 2,3/min, RMS dwz/dt 0,97 -> 0,84, 1as perdas
+    # 1,78 -> 1,50/volta, voltas 45 s (corrida_20261001_100506). Mesa
+    # (29/09): erro do centro -6 a -10%.
+    kalman_enabled: true
+    # O. No pivo disparado pela curva vista, termina o avanco antes pela
+    #    distancia de frenagem (v*lag + v^2/2a). Mesa: o centro parava
+    #    3,3 cm depois do vertice; erro do centro na pista teste
+    #    7,7-9,2 -> 3,4-3,9 mm. So vale para esse pivo (no da inferior o
+    #    avanco ja embute a sobra: la dobrava o erro). Ligar com 0.18.
+    corner_stop_lag_s: 0.0
+    # P. Vao reconhecido ja em COASTING, quando a superior volta a ver a
+    #    linha reta a frente. Caso do GAZEBO (pista teste, 2a volta): a
+    #    confianca da superior estava 0,28-0,30 na perda, virou busca no
+    #    lugar e SAFE_STOP. MEDIDO (27/09, Gazebo teste_obst 180 s, so esta
+    #    chave): SAFE_STOP no 1o vao a 2,0 m -> 36,6 m, 0 SAFE, 4/4 vaos.
+    #    Mesa: identico (nao dispara, nem em quina). Ligar junto com F.
+    gap_late_enabled: false
+    gap_late_max_lateral_m: 0.03
+
+    # === Alinhamento parado na partida ===============================
+    # MEDIDO NA PISTA (09/09/2026): largado a 25 graus da linha, o robo
+    # NAO se alinha andando para frente. O limite e geometrico: o teto de
+    # giro sem inverter roda e arc_ratio*v/wheel_base_k, logo a curvatura
+    # maxima do caminho e arc_ratio/wheel_base_k = 4.85 1/m -- raio minimo
+    # de 20.6 cm, CONSTANTE, independente da velocidade (desacelerar nao
+    # aperta a curva). Girar 25 graus nesse raio custa R*(1-cos25) = 19mm
+    # de desvio lateral, que somado ao offset inicial passa dos +/-19mm da
+    # banda mais proxima. Na medicao ele atravessou a linha e foi a
+    # -49.8mm, com a confianca caindo de 0.88 para 0.03.
+    # Girar PARADO nao tem desvio lateral. So dispara na PARTIDA (saindo
+    # de IDLE): em curva o heading tambem passa de 20 graus, e parar para
+    # girar no meio da curva seria pior que o problema.
+    align_on_start: true
+    align_heading_deg: 18.0
+    align_exit_deg: 7.0
+    # 0.9 e nao 0.6: com 0.6 a roda anda a wheel_base_k*wz = 0.099 m/s,
+    # abaixo do atrito estatico -- MEDIDO: o robo ficou 1.2s parado
+    # comandando giro antes de destravar. 0.9 e o mesmo do recovery_wz.
+    align_wz: 0.9
+    align_timeout: 4.0
+    # O giro NAO depende de visao continua. MEDIDO: girando no lugar, 12
+    # graus moveram o erro lateral em 24.8mm, ou seja o ponto observado
+    # esta a ~125mm do centro de rotacao (a camera fica a frente dele).
+    # Com a banda mais proxima cobrindo +/-19mm, so da para confiar na
+    # visao ate ~9 graus. Acima disso o alvo e travado na entrada e o
+    # progresso e estimado integrando o wz comandado; a visao reengata
+    # depois e corrige o resto.
+    align_closed_loop_deg: 9.0
+    align_overshoot_guard: 1.25
+
+    # === Camera superior =============================================
+    # A superior tem TRES papeis, com riscos bem diferentes, e agora
+    # cada um tem a sua chave. Antes viviam todos atras de use_preview,
+    # entao desligar a DIRECAO (o papel nocivo) matava junto a
+    # RECUPERACAO (o papel mais util e mais seguro) sem avisar -- foi
+    # exatamente o que aconteceu no teste de 09/09/2026.
+    #
+    # MEDIDO NA PISTA (09/09/2026), com o robo andando:
+    #   superior realimentando o giro do corpo  -> 31-33% do tempo sem
+    #       linha, vies de curva de -16mm ate -5mm
+    #   cabeca rastreando, mas SEM realimentar  -> 0.0% sem linha em
+    #       20s inteiros, vies de curva +0.46mm
+    # Ou seja: a cabeca se MOVER nao e o problema -- o problema e
+    # injetar o angulo/leitura dela de volta no giro. Causa provavel: o
+    # alcance util da superior e curto (20.5-35.8cm com roi_top=0.45) e
+    # esticar isso para prever curvatura amplifica ruido em giro real.
+    #
+    # Chave-mestra: false desliga os tres papeis de uma vez.
+    use_preview: true
+    # DIRECAO: entra no laco fechado de wz, ruido vira giro. Foi o que
+    # a medicao acima reprovou. Fica desligado ate haver evidencia.
+    preview_steering_enabled: false
+    # VELOCIDADE: so freia antes da curva. Errar custa tempo, nao
+    # rastreio -- nao realimenta a direcao.
+    preview_speed_enabled: true
+    # RECUPERACAO: escolhe o LADO do giro depois que a linha ja foi
+    # perdida, nunca a magnitude, e so age em RECOVERING. E o papel de
+    # menor risco e o que mais justifica ter a segunda camera.
+    preview_recovery_enabled: true
+    preview_timeout: 0.40
+    # 0.30, nao 0.40: medido na pista, na aproximacao da quebra a conf da
+    # superior decai 0,54 -> 0,46 -> 0,38 -> 0,32 conforme a curva entra no
+    # quadro. Em 0,40 o preview era descartado em t=4,13s, 1,2s ANTES da
+    # inferior perder a linha -- justo quando ele era a unica fonte certa.
+    preview_confidence_min: 0.30
+    # Quanto tempo o lado visto pela superior continua valendo depois que
+    # ela deixa de ver. So define o LADO da busca em RECOVERING, nunca a
+    # magnitude. 2,0 s a 0,10 m/s = 20 cm, da ordem do que a superior
+    # enxerga a frente (19,8 a 25,3 cm): a leitura ainda descreve onde o
+    # robo esta agora. 0.0 desliga a memoria.
+    preview_memory_time: 2.0
+    # MEMORIA DE FREIO. MEDIDO (corrida_20260924_112344, 5 quebras): a
+    # superior avisa ~17 cm antes e o robo freia a v_min, mas o freio
+    # SOLTAVA faltando 12-16 cm -- a cabeca gira para rastrear a quebra
+    # (passa de preview_center_tol_deg) ou a confianca cai abaixo de
+    # preview_confidence_min. Chegava na quina a 0.11-0.18 m/s e perdeu
+    # a linha em 2 das 5. O freio pedido pelo preview agora fica seguro
+    # ate o robo andar brake_hold_m (odometria). Deve levar o vx na
+    # quina para ~0.07-0.08. brake_hold_max_s cobre odometria ausente.
+    # 0.0 desliga.
+    # Replay dessa corrida: 4 das 5 quinas passam de 0.12-0.17 para
+    # 0.070. Segurar so pedidos >= 0.8 (heading da superior ~25 graus)
+    # custa 17% do vx medio; segurar todos custava 24%, mesmas quinas.
+    # 0.15 m deixava escapar duas quinas.
+    # So o HEADING da superior renova a memoria (24/09, corrida MEDIA):
+    # a curvatura dela e ruido na reta (mediana 3.3 1/m) e prendia o robo
+    # em v_min 86% do tempo de reta. Replay: vx na reta 0.096 -> 0.165,
+    # quinas protegidas iguais (14/25 -> 13/25 em v_min).
+    brake_hold_m: 0.20
+    brake_hold_max_s: 4.0
+    brake_hold_min_severity: 0.8
+    # Fracao da curvatura antecipada aplicada como feedforward. So
+    # funciona para curva suave -- ver preview_heading_gain para quinas.
+    preview_ff_gain: 0.35
+    # Ganho do heading do preview (rad/s por rad), mesma forma de
+    # k_heading. MEDIDO NO ROBO REAL: a quina do circuito (reta -> reta
+    # anguladas ~30 graus, sem curva entre elas) faz o ajuste de
+    # curvatura explodir (chegou a +11 1/m), mas o heading_error da
+    # camera superior mede o angulo da quina direto e sem essa
+    # instabilidade -- e o sinal certo para antecipar esse tipo de
+    # geometria, curvatura e para curva suave mesmo.
+    preview_heading_gain: 0.40
+    # Teto do preview (curvatura + heading somados), como fracao de
+    # wz_max. Garante que a camera de cima NUNCA domina a de baixo,
+    # mesmo se seus parametros estiverem muito errados.
+    preview_ff_max_ratio: 0.30
+    # Com o pan alem disso, o preview deixa de valer como direcao.
+    preview_center_tol_deg: 8.0
+    # 3.0 (era 1.0) JUNTO com a profundidade corrigida da superior: o
+    # heading dela encolheu ~4x, e tudo o que freia pelo preview (inclusive
+    # a memoria de freio, brake_hold_min_severity) foi calibrado com ele
+    # inflado. Mesa, controle atual, laboratorio x2, 3 sementes x 120 s:
+    #     geometria antiga, ganho 1:   volta 43,9 s  recuperacoes 4,8
+    #     geometria medida, ganho 1:   volta 38,4 s  recuperacoes 9,2
+    #     geometria medida, ganho 3:   volta 40,6 s  recuperacoes 5,2
+    # (baixar brake_hold_min_severity para 0,5/0,35 nao resolvia.) Com o
+    # pivo de quina ligado (corner_pivot_enabled) VOLTAR PARA 1.0: la o
+    # ganho 3 so custa volta (39,4 -> 43,8 s) com 0 recuperacoes nos dois.
+    preview_speed_gain: 3.0
+
+    # REALIMENTACAO do angulo da cabeca no giro do corpo. Reprovada na
+    # medicao de 09/09/2026 (ver o comentario grande no inicio desta
+    # secao). Agora esta chave controla SO a realimentacao: quem manda
+    # a cabeca se mexer e head_tracking_enabled, logo abaixo. Antes as
+    # duas coisas estavam juntas, e desligar a realimentacao congelava
+    # a cabeca no centro sem querer.
+    use_servo_bearing: false
+    servo_bearing_gain: 1.2
+    # A cabeca RASTREIA a linha (TRACK + antecipacao geometrica). Vale
+    # manter ligada mesmo com a realimentacao desligada: a cabeca
+    # virada enquadra a curva na superior, alimentando os papeis de
+    # velocidade e recuperacao. Foi assim que mediu 0.0% de perda.
+    head_tracking_enabled: true
+    # Distancia media observada pela camera superior (20.5cm a 54.5cm
+    # -> centro em 37.5cm). Usada para prever o angulo da cabeca.
+    preview_lookahead_m: 0.375
+    # ANTECIPACAO GEOMETRICA DA CABECA: num arco de curvatura kappa, o
+    # ponto a D metros a frente aparece num bearing de atan(D*kappa/2).
+    # Para uma curva de raio 33cm e D=0.375m isso da 29 graus -- que e
+    # o quanto o servo estava chegando ATRASADO na curva, porque so
+    # reagia ao erro ja visivel.
+    #
+    # POR QUE A CABECA PRECISA GIRAR (e nao basta camera fixa): o
+    # meio-FOV projetado da camera superior e de apenas 16.4 graus.
+    #     raio 100cm -> bearing 10.6 deg  cabe no FOV fixo
+    #     raio  50cm -> bearing 20.6 deg  NAO cabe
+    #     raio  33cm -> bearing 29.6 deg  NAO cabe
+    #     raio  25cm -> bearing 36.9 deg  NAO cabe
+    # Em qualquer curva mais fechada que ~1m de raio a linha sai do
+    # quadro da camera superior se a cabeca ficar parada.
+    #
+    # 0.8 (valor anterior) saturava a cabeca no talo de max_angle_deg
+    # com curvaturas so moderadas: atan() cresce muito rapido quando o
+    # argumento passa de ~1. MEDIDO NA PISTA (corrida real, robo
+    # andando): curvatura filtrada de 7.9 1/m (raio 12.7cm) dava
+    # bearing previsto de 44.7 graus (0.8*atan(...)) e o servo real
+    # bateu em 42.9 -- confirmado reproduzindo a formula sobre o log da
+    # corrida. Como isso satura com qualquer leitura acima de ~8 1/m, a
+    # cabeca virava forte ate em trechos que pareciam retos. 0.5 corta
+    # o mesmo caso para ~28 graus -- ainda antecipa a curva real, sem
+    # colar no batente por ruido de leitura.
+    # 1.0 (era 0.5). A mira agora sai da GEOMETRIA -- projeta a linha
+    # ate preview_lookahead_m usando o heading medido da inferior e tira
+    # o angulo dali (ver _mira_da_cabeca). O bearing JA E o angulo certo
+    # para apontar, entao o ganho natural e 1.0; o 0.5 compensava o termo
+    # antigo, baseado em curvatura, que era so uma estimativa grosseira.
+    #
+    # MEDIDO: com a inferior parada sobre uma quebra lendo th=+24deg,
+    # ganho 1.0 da 16.2 graus de mira. A superior e 94.9% valida com a
+    # cabeca entre +8 e +20 graus contra 85.0% centrada, entao 16.2 cai
+    # no melhor da faixa; com 0.5 daria 8.1, na borda dela.
+    #
+    # Isto e feedforward: o loop visual da superior corrige o residuo por
+    # cima. Com o ganho certo o feedforward faz o trabalho e a parte
+    # visual fica perto de zero -- que e o ponto, porque quando a
+    # superior perde a linha so o feedforward sobra.
+    servo_lookahead_gain: 1.0
+
+    scan_in_recovery: true
+    # Continua varrendo a cabeca depois que RECOVERING desistiu e caiu em
+    # SAFE_STOP. O corpo ja esta parado (vx e wz zerados), entao varrer e
+    # ganho puro de percepcao, sem risco de atuacao. MEDIDO NA PISTA
+    # (09/09/2026): num episodio de perda de 9.9s a cabeca varreu so os
+    # 3s de RECOVERING e depois ficou parada no centro por ~7s -- o robo
+    # esperava cego. Vale mais continuar procurando.
+    scan_in_safe_stop: true
+
+# ---------------------------------------------------------------------
+#  SERVO DA CAMERA SUPERIOR
+# ---------------------------------------------------------------------
+head_servo_node:
+  ros__parameters:
+    # 45 -> 60 (26/09/2026, liberado pelo operador: a montagem aguenta).
+    # Nas quinas fechadas a cabeca ficava travada em 45 com a superior
+    # ainda vendo a linha a 44-49 graus: pouca folga para pistas com
+    # quinas mais fechadas que as do laboratorio. Fisico: 21.5-141.5 graus
+    # com o trim de -8.5, dentro dos 0-180 do servo.
+    max_angle_deg: 60.0
+    max_rate_deg_s: 60.0
+    center_rate_deg_s: 25.0
+    scan_amplitude_deg: 35.0
+    scan_rate_deg_s: 40.0
+    center_deadband_deg: 0.3
+    request_timeout: 0.5
+    # 40Hz (nao 20): o PWM do servo no firmware roda a 50Hz
+    # (servo.setPeriodHertz(50)); mandar alvo novo so 20x/s faz cada
+    # "salto" ficar maior e mais espacado do que o hardware permite,
+    # visivel como movimento em passos no TRACK. Muda o periodo do
+    # timer -- so pega efeito reiniciando o no (ver comentario em
+    # _on_parameters).
+    rate_hz: 40.0
+    # MODE_TRACK (servovisual): taxa de giro (graus/s) proporcional ao
+    # erro lateral (metros) da propria camera superior.
+    track_gain_deg_s_per_m: 300.0
+    track_confidence_min: 0.40
+    track_timeout: 0.40
+    # Suaviza o erro antes de virar taxa -- sem isso o servo ficou
+    # perceptivelmente "em passos" no teste real (ruido de frame a
+    # frame do ajuste de bandas da camera superior).
+    track_filter_alpha: 0.45
+    # MIRA ADIANTE. lateral_error da camera superior e medido na banda
+    # mais PROXIMA dela (~24 cm do robo, campo confirmado no laboratorio:
+    # 5/5 bandas, confianca 0.63-0.84 em todos os apontamentos de -32 a
+    # +8 graus). Zerar esse erro aponta a cabeca para a tangente LOCAL da
+    # linha -- a camera fica paralela a pista em vez de olhar para onde
+    # ela vai, e na curva o vertice sai do quadro enquanto a cabeca fica
+    # presa no trecho reto. Aqui o erro e projetado para a frente com o
+    # heading e a curvatura que o detector ja publica e valida.
+    # 0.34 = ponta distante do que a frontal REALMENTE mede: ela ve de
+    # depth_near=0.205 a depth_far=0.545, mas roi_top=0.45 corta o topo,
+    # sobrando 0.205..0.358. Medido que baixar roi_top NAO ajuda: em
+    # 0.35/0.25/0.15 a confianca caiu (0.35 -> 0.31, 0.15 -> 0.008) e o
+    # detector passou a agarrar lixo, entao a faixa util e mesmo essa.
+    # 0.0 desliga a extrapolacao e volta a mirar a banda mais proxima.
+    head_preview_distance_m: 0.34
+    head_preview_max_heading_deg: 50.0
+    # Anti-windup da parte visual. _tracked_angle era integral pura,
+    # limitada so pelo clamp de max_angle_deg (45 graus, permissivo
+    # demais): na SAIDA da curva a cabeca ficava com o angulo que tinha
+    # DENTRO dela, e como esse angulo realimenta a direcao do corpo
+    # (servo_bearing_gain em line_controller), corpo e cabeca se prendiam
+    # num laco -- o "depois da curva a camera vai pra direita e o robo
+    # perde o controle" relatado na pista. Com vazamento o integrador
+    # vira atraso de primeira ordem: para erro constante o angulo tende a
+    # tau*ganho*erro (2.0*300*0.02 = 12 graus para 2 cm de erro), e um
+    # angulo velho sem erro que o sustente decai sozinho. 0.0 desliga.
+    track_leak_tau: 2.0
+    # Ao PERDER a linha, a parte visual decai com esta constante em vez
+    # de ser zerada. MEDIDO: a superior fica invalida em 13.8% do tempo e
+    # 5 dos 6 episodios longos precedem uma quebra em ate 3s -- zerar
+    # mandava a cabeca para o centro exatamente ali, e centrada ela nao
+    # reencontra (94.9% de validade virada contra 85.0% centrada).
+    # A linha foi para um lado: e o melhor palpite de onde ela esta.
+    # 0 volta ao comportamento antigo (zerar de imediato).
+    track_hold_tau: 1.5
+
+# ---------------------------------------------------------------------
+#  PONTE SERIAL / ESP32
+# ---------------------------------------------------------------------
+motor_serial_node:
+  ros__parameters:
+    # Nome FIXO do conversor CH343 do ESP32, nao /dev/ttyACM0: se o ESP32
+    # cai do USB com a porta aberta (27/09/2026: subtensao no Pi derrubou
+    # o USB 4 vezes), ele volta como ttyACM1 e o no morria a cada subida.
+    # Trocou a placa do ESP32? ls /dev/serial/by-id/ e ajuste aqui.
+    port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C38194369-if00
+    # 921600 (era 115200). TEM DE BATER com Config::SERIAL_BAUD do
+    # firmware -- se divergir, nao ha comunicacao nenhuma.
+    #
+    # MEDIDO em 10/09/2026: a telemetria antiga (209 B a 5 Hz) usava 9.1%
+    # de 115200. Com ODOM/WHEEL subindo para 50 Hz o uso iria a 55%,
+    # apertado demais para crescer. A 921600 fica em 7%.
+    #
+    # O link e uma UART de verdade: a ponte e um CH343 (1a86:55d3), que
+    # aparece como cdc_acm mas converte USB<->UART. Nao e o USB nativo do
+    # S3, entao o baud nao e cosmetico.
+    baudrate: 921600
+    publish_tf: true
+    # Barreira final de velocidade, aplicada depois de qualquer
+    # controlador e antes da serial.
+    max_vx: 0.45
+    max_vy: 0.45
+    max_wz: 2.5
+    # Sem comando novo nesse tempo, o robo para. O firmware tem o seu
+    # proprio timeout de 200 ms para o caso de a serial cair.
+    cmd_timeout: 0.30
+    # Ver o comentario no codigo: 200Hz aqui consumia ~40% de uma CPU
+    # do Pi e derrubava o FPS das cameras por contencao.
+    serial_read_rate: 50.0
+    twist_rate: 50.0
+    state_rate: 5.0
+    start_autonomy_enabled: false
+    # OFFSET DO SUPORTE da camera superior. Fica aqui, junto com a
+    # inversao de sinal do servo, porque esta e a UNICA fronteira entre
+    # a convencao ROS e o hardware -- o resto do sistema raciocina em
+    # angulo VERDADEIRO (0 = reto a frente).
+    # MEDIDO (10/09/2026): varrendo o pan de -12 a +8 graus e comparando
+    # o erro lateral que a SUPERIOR reporta com o da INFERIOR (a
+    # referencia confiavel), a discordancia foi -3.65mm por grau,
+    # linear, cruzando zero em pan = -3.03 graus. Depois de aplicar,
+    # elas passaram a concordar em +0.34 graus.
+    # Para recalibrar apos mexer no suporte: robo parado sobre uma reta,
+    # varra o pan e veja em que angulo as duas leituras coincidem.
+    #
+    # RECALIBRADO (24/09/2026), depois de o suporte ser realinhado a mao.
+    # Com -3.0 a superior media +14.7 graus de heading numa reta em que
+    # a inferior media -1.2. Varredura de +4 a +16 graus nos DOIS
+    # sentidos, medindo as duas cameras em cada ponto: a diferenca de
+    # heading cruza zero em +10.7 subindo e +8.8 descendo -> +9.8 (folga
+    # do servo ~1.9 graus; ele anda em degraus de ~2). Novo offset =
+    # -3.0 + 10.0. A folga sozinha deixa ~+/-4 graus de heading na
+    # superior, conforme o lado por onde a cabeca chega.
+    #
+    # MOVIDO PARA O FIRMWARE (24/09/2026): o trim agora e Settings.
+    # servoTrim no ESP32 (default -7.0, menu CONFIG > SERVO TRIM), para a
+    # cabeca nascer alinhada no boot e no STOP, antes de o Pi comandar.
+    # Aqui fica 0.0 -- somar os dois aplicaria o trim duas vezes.
+    # Firmware ANTERIOR ao servoTrim precisa de 7.0 aqui.
+    servo_offset_deg: 0.0
+
+# ---------------------------------------------------------------------
+#  MODO RC -- joystick DualShock 4 pelo Bluetooth da RASPBERRY
+# ---------------------------------------------------------------------
+#  O ESP32-S3 nao pode parear o controle: ele tem Bluetooth 5 LE apenas,
+#  sem Bluetooth Classic, e o DualShock 4 e HID sobre Classic. Por isso
+#  o joystick vive no Pi e desce pela serial como TWIST comum -- o
+#  firmware nao sabe que existe modo RC, e nao precisa saber.
+# ---------------------------------------------------------------------
+joy_teleop_node:
+  ros__parameters:
+    # Indices do DualShock 4 no driver hid-playstation. Sao parametros
+    # porque driver e kernel mudam a numeracao, e remapear nao deveria
+    # exigir editar codigo. Confira com: ros2 topic echo /joy
+    axis_vx: 1              # analogico esquerdo, vertical
+    axis_wz: 0              # analogico esquerdo, horizontal
+    axis_servo: 3           # analogico direito, horizontal
+    button_strafe_left: 4   # L1
+    button_strafe_right: 5  # R1
+
+    # HOMEM-MORTO. Nao foi pedido, foi incluido de proposito: analogico
+    # com deriva e um robo que sai andando sozinho. L2 chega como EIXO
+    # (-1 solto, +1 afundado) no driver moderno; para usar um BOTAO,
+    # ponha o indice em deadman_button e deixe deadman_axis em -1.
+    deadman_axis: 2
+    deadman_button: -1
+    require_deadman: true
+
+    # SINAIS. Testado com o controle na mao em 21/09/2026: frente ia
+    # para tras, esquerda para a direita e R1 para a esquerda -- os tres
+    # invertidos. A numeracao e a convencao de sinal do driver de
+    # joystick mudam entre versoes, entao isto e parametro e nao codigo:
+    # se inverter de novo, troque aqui.
+    # CORRIGIDO 22/09/2026 com o controle na mao. A primeira tentativa
+    # poz os tres em `true` -- e isso reproduzia exatamente o sinal
+    # negativo que ja existia no codigo, entao nada mudou. O que inverte
+    # de verdade e `false`.
+    # Combinacao CONFIRMADA com o controle na mao em 22/09/2026, depois
+    # de duas tentativas erradas minhas:
+    #   1a: pus os tres em `true`, o que reproduzia exatamente o sinal
+    #       negativo que ja estava no codigo -- nada mudou.
+    #   2a: pus os quatro coerentes, e so o strafe ficou trocado.
+    # Nao ha simetria a procurar aqui: a numeracao e o sinal de cada
+    # eixo saem do driver, e a montagem fisica das rodas entra junto.
+    # Por isso cada um e independente, e nao um "inverter tudo".
+    # invert_vy voltou para FALSE em 22/09/2026, depois de o operador
+    # descobrir que uma roda mecanum estava FORA DO X e corrigir a
+    # montagem. O `true` anterior nao era convencao de driver: era
+    # compensacao de um rolete espelhado, que inverte justamente a
+    # contribuicao LATERAL da roda -- por isso so o strafe estava errado
+    # enquanto frente e giro pareciam certos.
+    invert_vx: false
+    invert_wz: false
+    invert_vy: false
+    invert_servo: true
+
+    # TURBO: segure o botao para levantar os limites. O teto real
+    # continua sendo maxWheelMps do firmware (0.70 m/s) -- isto so
+    # levanta o limite do teleop, de 0.20 para 0.32 m/s com 1.6.
+    turbo_button: 7        # R2; -1 desliga
+    turbo_axis: -1         # use este se o seu R2 vier como eixo
+    turbo_scale: 1.6
+    # Buzina: segurando o botao o buzzer toca (qualquer modo, sem mover
+    # nada). 0 = X; -1 desliga. Precisa do firmware de 29/09/2026 (BEEP
+    # sem bloquear).
+    button_buzina: 0
+
+    # Limites do modo RC, deliberadamente abaixo do v_max da autonomia:
+    # na mao o operador reage mais devagar que o controlador.
+    max_vx: 0.20
+    max_vy: 0.15
+    max_wz: 1.20
+    max_servo_deg: 45.0
+
+    # Zona morta REESCALADA: sem reescalar, o comando salta de 0 para o
+    # valor da zona morta ao sair dela e o robo da um tranco.
+    deadzone: 0.12
+    rate_hz: 30.0
+    # Sem /joy por este tempo, zera o comando. O ESP32 ja tem watchdog
+    # de 200 ms, mas nao depender so dele e mais barato que descobrir
+    # que ele falhou.
+    joy_timeout: 0.5
+    # Cala o seguidor no /head/request para os dois nao disputarem o
+    # servo -- armadilha ja documentada no README.
+    take_head_authority: true
+
+# ---------------------------------------------------------------------
+#  GERENTE DE MODO -- modo (PARADO/SEGUIDOR/RC) e perfil de velocidade
+# ---------------------------------------------------------------------
+mode_manager_node:
+  ros__parameters:
+    # PERFIL DE VELOCIDADE, escolhido ANTES da corrida no menu do ESP32
+    # (CONFIG > VELOCIDADE > SALVAR). O firmware so guarda a escolha; os
+    # numeros ficam aqui, na ordem SUAVE, MEDIA, RAPIDA. Com o robo no
+    # boot sem firmware novo, vale o v_min/v_max do line_follower_node.
+    #
+    # Por que o v_min pesa mais que o v_max: nas corridas de 3 min de
+    # 24/09 (memoria de freio ligada) o robo passou 66-74% do tempo em
+    # v_min, e nunca chegou a 0.20. Subir so v_max quase nao muda a media.
+    #
+    # Risco: v_min e a velocidade na QUINA. Na corrida sem memoria de
+    # freio (corrida_20260924_112344) perderam a linha as quinas passadas
+    # a 0.128 e 0.180; passaram as de 0.107, 0.142 e 0.154. RAPIDA (0.11)
+    # esta nessa borda -- espere mais recuperacoes (0.3-0.5 s cada).
+    # SUAVE = o que rodou ate hoje. Regra: max(v_min) <= min(v_max).
+    # SUBIDA DE ~10-15% nos tres (24/09, corrida_20260924_132830 em
+    # MEDIA com a memoria corrigida): retas a 0.143, max 0.26 (o v_max
+    # de 0.28 quase atingido), volta em 76 s. As 4 recuperacoes foram
+    # TODAS em v_min (0.09) com a cabeca travada em +45 graus -- quinas
+    # fechadas em que a superior nao gira o bastante, nao velocidade de
+    # reta. v_min mais alto aumenta esse risco; v_max nao.
+    #            SUAVE MEDIA RAPIDA
+    perfil_v_min: [0.08, 0.10, 0.12]
+    # RAPIDA 0.44 -> 0.56 em 01/10/2026 (bloco V, com o T protegendo as
+    # quinas): voltas 49-52 -> 43-48 s, perdas iguais e so em v_min, 0 SAFE
+    # (corrida_20261001_095848; mesa e Gazebo previam ~10%). 0.62 ja piora
+    # na mesa. Com o Kalman (kalman_enabled) as correcoes nas retas somem.
+    perfil_v_max: [0.25, 0.32, 0.56]

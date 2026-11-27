@@ -1,0 +1,16 @@
+# Quina pelo ponto de visao + freio pela curva vista (28/09/2026).
+# Sobre o YAML do robo. Mesa: quina seca de 2 cm, 3 sementes, 0 perdas da
+# inferior (antes 3,4-4,7 por volta); ver README, "Quina pelo ponto de visao".
+line_perception_bottom:
+  ros__parameters:
+    turn_enabled: true
+line_perception_front:
+  ros__parameters:
+    turn_enabled: true
+line_follower_node:
+  ros__parameters:
+    turn_ahead_enabled: true
+    turn_brake: 0.8
+    corner_look_enabled: true
+    corner_look_vertex_m: 0.21
+    corner_pivot_point_m: 0.14

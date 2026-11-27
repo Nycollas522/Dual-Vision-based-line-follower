@@ -1,0 +1,51 @@
+# Mapa "bairro": dois retangulos de fita que se cruzam (02/10/2026).
+#
+# Fonte unica do circuito com cruzamentos: o navegador (rotas.py) planeja
+# por aqui, o gemeo desenha a pista e as marcas por aqui (pistas.py), e a
+# planta para montar no laboratorio sai daqui (tools/planta_mapa.py).
+#
+# Coordenadas em metros, no chao; x para a direita da planta, y para cima.
+# A linha e a mesma do laboratorio (faixa clara de 20 mm entre fitas pretas
+# de 19 mm); quinas secas de 90 graus; cruzamentos em X a 90 graus.
+#
+#   R1: (0,0)-(2,4,1,4)      R2: (1,2,0,7)-(3,6,2,1)
+#   cruzam em J1 (2,4, 0,7) e J2 (1,2, 1,4). Ocupa 3,6 x 2,1 m.
+nome: bairro
+descricao: dois retangulos que se cruzam em dois X; 4 trechos, 4 marcas
+
+cruzamentos:
+  J1: [2.4, 0.7]
+  J2: [1.2, 1.4]
+
+# Cada trecho liga dois cruzamentos: o primeiro e o ultimo ponto sao os
+# centros dos cruzamentos. O sentido "+" e do primeiro para o ultimo.
+trechos:
+  a: [[2.4, 0.7], [2.4, 1.4], [1.2, 1.4]]
+  b: [[1.2, 1.4], [0.0, 1.4], [0.0, 0.0], [2.4, 0.0], [2.4, 0.7]]
+  c: [[2.4, 0.7], [1.2, 0.7], [1.2, 1.4]]
+  d: [[1.2, 1.4], [1.2, 2.1], [3.6, 2.1], [3.6, 0.7], [2.4, 0.7]]
+
+# MARCAS: quadrados coloridos de 6 x 6 cm no chao, com o centro a 10 cm do
+# centro da linha, numa reta longe de quinas e cruzamentos. Uma por trecho.
+# 'leitura' = (cor a esquerda, cor a direita) de quem anda no sentido "+";
+# '-' = nada daquele lado. No sentido contrario a leitura sai invertida
+# ("-R" vira "R-"), e e assim que o robo sabe para que lado anda.
+# Cores: R vermelho, G verde, B azul (sem amarelo/branco: no cinza da
+# camera parecem a faixa clara).
+marca_lado_m: 0.06
+marca_afastamento_m: 0.10
+marcas:
+  a: {s: 1.3, leitura: "-R"}
+  b: {s: 3.8, leitura: "-G"}
+  c: {s: 0.6, leitura: "-B"}
+  d: {s: 1.9, leitura: "RB"}
+
+# Pontos de destino: trecho e distancia (m) do inicio do trecho.
+objetivos:
+  A: {trecho: b, s: 1.9}     # (0,0; 0,7) lado esquerdo de R1
+  B: {trecho: d, s: 3.8}     # (3,6; 1,4) lado direito de R2
+  C: {trecho: b, s: 4.4}     # (1,8; 0,0) embaixo de R1
+  D: {trecho: d, s: 1.3}     # (1,8; 2,1) em cima de R2
+
+# Largada do gemeo (x, y, yaw em graus): em b, andando para J1.
+largada: [0.6, 0.0, 0.0]

@@ -1,0 +1,7 @@
+# Filtro de Kalman da linha ligado (bloco K), sobre o YAML do robo.
+# Desde 01/10 o YAML do robo ja liga o filtro: este overlay so serve para
+# reproduzir corridas com um YAML antigo.
+# Mesa 29/09: erro do centro -6 a -10%; ver README, "Filtro de Kalman".
+line_follower_node:
+  ros__parameters:
+    kalman_enabled: true

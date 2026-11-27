@@ -1,0 +1,15 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# PlatformIO
+.pio/
+*.elf
+*.bin
+
+# corridas novas ficam fora; as de resultados/ estão versionadas
+Softwares/ros2_ws/logs/

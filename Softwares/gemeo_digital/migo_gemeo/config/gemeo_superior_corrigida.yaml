@@ -1,0 +1,12 @@
+# OVERLAY SO DO GEMEO -- camera superior com as bordas pinhole EXATAS do
+# modelo 3D (0,208 -> 0,466). O YAML do robo tinha depth_far 0.253 com
+# width_far 0.3225 (heading inflado ~4-5x, RMS 24 graus nesta camera); em
+# 27/09 passou a usar a medida do usuario, 0,2045 -> 0,4265 (RMS 1,1 grau
+# aqui). Os ~4 cm que sobram na borda de longe sao a diferenca entre a
+# regua e o modelo (e a interpolacao linear, achado 3). Ver README.
+line_perception_front:
+  ros__parameters:
+    depth_near_m: 0.2080
+    depth_far_m: 0.4662
+    width_near_m: 0.1395
+    width_far_m: 0.3390

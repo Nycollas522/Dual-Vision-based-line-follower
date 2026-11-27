@@ -1,0 +1,12 @@
+# OVERLAY SO DO GEMEO -- carregado DEPOIS do line_follower.yaml do robo.
+# Camera inferior do MODELO (Fusion): ve 0,134 -> 0,201 m do centro.
+# Numeros pela conta pinhole nas bordas da ROI (tools/calibra_geometria.py),
+# o equivalente a regua do robo. Medido com o detector sobre poses de
+# verdade (+-12 mm, +-20 graus): RMS lateral 0,86 mm, heading 0,16 graus,
+# largura da fita 20,5 mm. Com os numeros do robo nesta camera: 4,7 mm.
+line_perception_bottom:
+  ros__parameters:
+    depth_near_m: 0.1337
+    depth_far_m: 0.2008
+    width_near_m: 0.0729
+    width_far_m: 0.0960

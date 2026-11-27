@@ -1,0 +1,59 @@
+{
+  "perimetro_m": 9.68,
+  "erro_fechamento_m": 0.0196,
+  "erro_giro_deg": 3.8,
+  "quinas": [
+    {
+      "s_ini": 0.61,
+      "s_fim": 0.85,
+      "angulo_deg": -49.3495,
+      "x": 0.7171,
+      "y": -0.016
+    },
+    {
+      "s_ini": 1.29,
+      "s_fim": 1.54,
+      "angulo_deg": -30.4223,
+      "x": 1.1258,
+      "y": -0.5515
+    },
+    {
+      "s_ini": 2.61,
+      "s_fim": 2.84,
+      "angulo_deg": -25.2326,
+      "x": 1.1438,
+      "y": -1.856
+    },
+    {
+      "s_ini": 3.32,
+      "s_fim": 3.76,
+      "angulo_deg": -55.1464,
+      "x": 0.7425,
+      "y": -2.5621
+    },
+    {
+      "s_ini": 5.53,
+      "s_fim": 6.06,
+      "angulo_deg": -72.6227,
+      "x": -1.4769,
+      "y": -2.5186
+    },
+    {
+      "s_ini": 7.98,
+      "s_fim": 8.23,
+      "angulo_deg": -49.4545,
+      "x": -1.4895,
+      "y": -0.2642
+    },
+    {
+      "s_ini": 8.46,
+      "s_fim": 8.74,
+      "angulo_deg": -33.2201,
+      "x": -1.0807,
+      "y": 0.0151
+    }
+  ],
+  "origem": "corrida_20260924_132830.csv, volta 1 (MEDIA), pose do firmware",
+  "referencial": "x para a frente na largada, y para a esquerda, s em metros desde a largada; giro + = esquerda (REP-103)",
+  "repetibilidade": "7 quinas em 5 de 6 voltas de 3 corridas; posicao entre quinas +-16.5 cm, giro +-10 graus"
+}

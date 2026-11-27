@@ -1,0 +1,201 @@
+   0.0 s    0.00 m  desenhando o robo onde ele parou em 2026-10-09 17:55 (-0.59, 0.07), fora de um trecho; 2D Pose Estimate no RViz
+   0.0 s    0.00 m  esperando um clique no RViz (2D Goal Pose em cima de um trecho)
+   4.1 s    0.00 m  localizado pelo RViz: trecho t7 sentido +, 1.18 m do cruzamento J2
+   9.6 s    0.00 m  destino: trecho t6 a 0.65 m do inicio (clique em 0.47, 0.04)
+   9.7 s    0.00 m  partindo
+   9.7 s    0.00 m    seguidor: IDLE
+   9.7 s    0.00 m    seguidor: SUPERIOR
+   9.7 s    0.00 m    seguidor: FOLLOWING
+   9.7 s    0.00 m  rota ate clique: J2 direita, J1 reto (3.5 m)
+  11.3 s    0.27 m  marca BR confere (t7+, erro +0.18 m)
+  14.9 s    0.68 m    seguidor: DEGRADED
+  15.0 s    0.70 m    seguidor: COASTING
+  15.2 s    0.72 m    seguidor: RECOVERING
+  15.9 s    0.73 m    seguidor: DEGRADED
+  16.0 s    0.73 m    seguidor: FOLLOWING
+  16.3 s    0.74 m    seguidor: DEGRADED
+  16.5 s    0.77 m    seguidor: FOLLOWING
+  16.6 s    0.78 m    seguidor: DEGRADED
+  17.0 s    0.82 m    seguidor: COASTING
+  17.0 s    0.82 m    seguidor: FOLLOWING
+  17.5 s    0.87 m  proxima juncao: DIREITA
+  19.7 s    1.12 m    seguidor: DEGRADED
+  19.8 s    1.13 m    seguidor: CORNERING
+  23.8 s    1.34 m    seguidor: FOLLOWING
+  26.8 s    1.73 m  J2 passou sem ser vista, chegando pela perna do T: pelo rumo, direita
+  26.8 s    1.73 m  J2: direita -> trecho t1- (odometria +0.36 m)
+  26.8 s    1.73 m  rota ate clique: J1 reto (2.0 m)
+  26.8 s    1.73 m  proxima juncao: RETO
+  30.3 s    2.31 m    seguidor: DEGRADED
+  30.4 s    2.31 m    seguidor: FOLLOWING
+  31.3 s    2.40 m  juncao vista: T_barra
+  31.3 s    2.40 m  J1: reto -> trecho t6- (odometria -0.02 m)
+  31.3 s    2.40 m  rota ate clique: em frente (1.3 m)
+  37.6 s    3.13 m    seguidor: DEGRADED
+  37.9 s    3.16 m    seguidor: COASTING
+  38.1 s    3.18 m    seguidor: RECOVERING
+  38.5 s    3.19 m    seguidor: DEGRADED
+  38.5 s    3.19 m    seguidor: FOLLOWING
+  42.1 s    3.66 m  marca R- confere (t6-, erro +0.05 m)
+  42.5 s    3.76 m  cheguei em clique
+  43.6 s    3.79 m  esperando um clique no RViz (2D Goal Pose em cima de um trecho)
+  56.9 s    3.79 m  destino: trecho t7 a 1.05 m do inicio (clique em 1.79, -1.17)
+  56.9 s    3.79 m  parado 13 s: o rumo da odometria andou -0.1 graus (descontado)
+  57.0 s    3.79 m    seguidor: IDLE
+  57.0 s    3.79 m    seguidor: FOLLOWING
+  57.0 s    3.79 m  rota ate clique: J6 esquerda, J3 esquerda, J2 direita (6.3 m)
+  57.8 s    3.90 m  proxima juncao: ESQUERDA
+  59.4 s    4.14 m    seguidor: CORNERING
+  60.9 s    4.29 m  juncao vista: T_barra
+  60.9 s    4.29 m  J6: esquerda -> trecho t8+ (odometria -0.07 m)
+  60.9 s    4.29 m  rota ate clique: J3 esquerda, J2 direita (5.7 m)
+  63.6 s    4.36 m    seguidor: FOLLOWING
+  63.6 s    4.36 m  proxima juncao: RETO
+  66.9 s    4.80 m  marca RG confere (t8+, erro -0.02 m)
+  67.6 s    4.97 m    seguidor: DEGRADED
+  68.8 s    5.10 m    seguidor: FOLLOWING
+  69.9 s    5.29 m    seguidor: DEGRADED
+  70.0 s    5.31 m    seguidor: FOLLOWING
+  75.3 s    6.59 m  proxima juncao: ESQUERDA
+  77.7 s    6.93 m    seguidor: CORNERING
+  78.9 s    7.06 m  juncao vista: T_perna
+  78.9 s    7.06 m  J3: esquerda -> trecho t2- (odometria +0.01 m)
+  78.9 s    7.06 m  rota ate clique: J2 direita (3.0 m)
+  81.8 s    7.13 m    seguidor: FOLLOWING
+  81.8 s    7.13 m  proxima juncao: RETO
+  92.3 s    8.39 m    seguidor: COASTING
+  92.4 s    8.40 m    seguidor: FOLLOWING
+  92.8 s    8.44 m    seguidor: DEGRADED
+  92.8 s    8.44 m    seguidor: FOLLOWING
+  92.9 s    8.45 m    seguidor: DEGRADED
+  93.0 s    8.47 m    seguidor: COASTING
+  93.0 s    8.47 m    seguidor: DEGRADED
+  93.3 s    8.49 m  proxima juncao: DIREITA
+  93.6 s    8.52 m    seguidor: FOLLOWING
+  95.7 s    8.82 m    seguidor: CORNERING
+  97.0 s    8.96 m  juncao vista: T_barra
+  97.0 s    8.96 m  J2: direita -> trecho t7- (odometria +0.02 m)
+  97.0 s    8.96 m  rota ate clique: em frente (1.1 m)
+  99.9 s    9.04 m    seguidor: FOLLOWING
+  99.9 s    9.04 m  proxima juncao: RETO
+ 104.8 s    9.56 m    seguidor: DEGRADED
+ 105.1 s    9.58 m    seguidor: FOLLOWING
+ 107.6 s    9.99 m  marca RB confere (t7-, erro +0.02 m)
+ 108.2 s   10.06 m  cheguei em clique
+ 109.3 s   10.08 m  esperando um clique no RViz (2D Goal Pose em cima de um trecho)
+ 112.0 s   10.08 m  destino: trecho t6 a 0.56 m do inicio (clique em 0.38, 0.04)
+ 112.0 s   10.08 m  parado 3 s: o rumo da odometria andou -0.1 graus (descontado)
+ 112.2 s   10.08 m    seguidor: IDLE
+ 112.2 s   10.08 m    seguidor: SUPERIOR
+ 112.2 s   10.08 m    seguidor: FOLLOWING
+ 112.2 s   10.08 m  rota ate clique: J1 direita (2.4 m)
+ 114.6 s   10.32 m    seguidor: DEGRADED
+ 114.6 s   10.33 m    seguidor: FOLLOWING
+ 114.7 s   10.33 m    seguidor: DEGRADED
+ 115.0 s   10.36 m    seguidor: FOLLOWING
+ 117.4 s   10.62 m  proxima juncao: DIREITA
+ 117.6 s   10.64 m    seguidor: COASTING
+ 117.7 s   10.65 m    seguidor: FOLLOWING
+ 120.0 s   10.91 m    seguidor: CORNERING
+ 121.3 s   11.05 m  juncao vista: T_perna
+ 121.3 s   11.05 m  J1: direita -> trecho t6- (odometria -0.02 m)
+ 121.3 s   11.05 m  rota ate clique: em frente (1.4 m)
+ 124.7 s   11.13 m    seguidor: FOLLOWING
+ 124.7 s   11.13 m  proxima juncao: RETO
+ 128.9 s   11.62 m    seguidor: COASTING
+ 128.9 s   11.62 m    seguidor: FOLLOWING
+ 130.6 s   11.82 m    seguidor: DEGRADED
+ 130.8 s   11.84 m    seguidor: COASTING
+ 131.0 s   11.86 m    seguidor: RECOVERING
+ 131.5 s   11.86 m    seguidor: DEGRADED
+ 131.6 s   11.87 m    seguidor: FOLLOWING
+ 135.5 s   12.34 m  marca R- confere (t6-, erro +0.08 m)
+ 136.2 s   12.52 m  cheguei em clique
+ 137.3 s   12.56 m  esperando um clique no RViz (2D Goal Pose em cima de um trecho)
+ 141.7 s   12.56 m  destino: trecho t3 a 1.94 m do inicio (clique em -1.44, -1.63)
+ 141.7 s   12.56 m  parado 4 s: o rumo da odometria andou -0.1 graus (descontado)
+ 141.8 s   12.56 m    seguidor: IDLE
+ 141.8 s   12.56 m    seguidor: SUPERIOR
+ 141.8 s   12.56 m    seguidor: FOLLOWING
+ 141.8 s   12.56 m  rota ate clique: J6 reto, J5 reto, J4 reto (3.3 m)
+ 145.6 s   12.96 m  juncao vista: T_barra
+ 145.6 s   12.96 m  J6: reto -> trecho t5- (odometria -0.06 m)
+ 145.6 s   12.96 m  rota ate clique: J5 reto, J4 reto (2.8 m)
+ 149.9 s   13.45 m  juncao vista: T_barra
+ 149.9 s   13.45 m  J5: reto -> trecho t4- (odometria +0.01 m)
+ 149.9 s   13.45 m  rota ate clique: J4 reto (2.4 m)
+ 157.3 s   14.23 m    seguidor: COASTING
+ 157.4 s   14.24 m    seguidor: FOLLOWING
+ 161.8 s   14.77 m    seguidor: DEGRADED
+ 161.9 s   14.78 m    seguidor: FOLLOWING
+ 162.9 s   14.87 m  juncao vista: T_barra
+ 162.9 s   14.87 m  J4: reto -> trecho t3- (odometria -0.02 m)
+ 162.9 s   14.87 m  rota ate clique: em frente (0.9 m)
+ 167.6 s   15.78 m  cheguei em clique
+ 168.7 s   15.83 m  esperando um clique no RViz (2D Goal Pose em cima de um trecho)
+ 184.4 s   15.83 m  destino: trecho t2 a 1.59 m do inicio (clique em -0.14, -2.70; 1.88 m ficava em cima de uma juncao)
+ 184.4 s   15.83 m  parado 16 s: o rumo da odometria andou -0.4 graus (descontado)
+ 184.6 s   15.83 m    seguidor: IDLE
+ 184.6 s   15.83 m    seguidor: SUPERIOR
+ 184.6 s   15.83 m    seguidor: FOLLOWING
+ 184.6 s   15.83 m  rota ate clique: J3 reto (2.2 m)
+ 187.1 s   16.20 m    seguidor: DEGRADED
+ 187.2 s   16.21 m    seguidor: FOLLOWING
+ 196.6 s   17.56 m    seguidor: COASTING
+ 196.7 s   17.58 m    seguidor: DEGRADED
+ 196.8 s   17.58 m    seguidor: FOLLOWING
+ 199.5 s   18.08 m  J3: reto -> trecho t2- (odometria +0.36 m)
+ 199.5 s   18.08 m  rota ate clique: J2 reto, J1 direita, J2 esquerda (6.3 m)
+ 201.6 s   18.32 m    seguidor: COASTING
+ 201.7 s   18.33 m    seguidor: FOLLOWING
+ 207.5 s   19.04 m    seguidor: COASTING
+ 207.6 s   19.05 m    seguidor: RECOVERING
+ 208.1 s   19.06 m    seguidor: DEGRADED
+ 208.2 s   19.06 m    seguidor: FOLLOWING
+ 208.8 s   19.11 m    seguidor: COASTING
+ 208.9 s   19.12 m    seguidor: FOLLOWING
+ 212.0 s   19.44 m    seguidor: DEGRADED
+ 212.1 s   19.45 m    seguidor: FOLLOWING
+ 213.0 s   19.55 m  juncao vista: T_barra
+ 213.0 s   19.55 m  J2: reto -> trecho t1- (odometria -0.02 m)
+ 213.0 s   19.55 m  rota ate clique: J1 direita, J2 esquerda (4.8 m)
+ 215.7 s   20.20 m  proxima juncao: DIREITA
+ 217.3 s   20.46 m    seguidor: COASTING
+ 217.3 s   20.46 m    seguidor: FOLLOWING
+ 217.3 s   20.46 m    seguidor: COASTING
+ 217.5 s   20.47 m    seguidor: FOLLOWING
+ 218.0 s   20.52 m    seguidor: CORNERING
+ 219.2 s   20.65 m  juncao vista: T_barra
+ 219.2 s   20.65 m  J1: direita -> trecho t7+ (odometria +0.00 m)
+ 219.2 s   20.65 m  rota ate clique: J2 esquerda (3.7 m)
+ 222.0 s   20.73 m    seguidor: FOLLOWING
+ 222.0 s   20.73 m  proxima juncao: RETO
+ 226.2 s   21.25 m    seguidor: DEGRADED
+ 226.3 s   21.26 m    seguidor: COASTING
+ 226.5 s   21.28 m    seguidor: RECOVERING
+ 227.0 s   21.29 m    seguidor: FOLLOWING
+ 228.8 s   21.55 m    seguidor: COASTING
+ 228.8 s   21.56 m    seguidor: DEGRADED
+ 229.1 s   21.60 m    seguidor: FOLLOWING
+ 230.1 s   21.78 m  marca BR confere (t7+, erro +0.08 m)
+ 233.2 s   22.18 m    seguidor: DEGRADED
+ 233.4 s   22.20 m    seguidor: COASTING
+ 233.6 s   22.22 m    seguidor: RECOVERING
+ 234.1 s   22.23 m    seguidor: FOLLOWING
+ 235.6 s   22.36 m  proxima juncao: ESQUERDA
+ 237.1 s   22.62 m    seguidor: CORNERING
+ 238.4 s   22.76 m  juncao vista: T_perna
+ 238.4 s   22.76 m  J2: esquerda -> trecho t2+ (odometria -0.05 m)
+ 238.4 s   22.76 m  rota ate clique: em frente (1.6 m)
+ 240.8 s   22.83 m    seguidor: FOLLOWING
+ 240.8 s   22.83 m  proxima juncao: RETO
+ 243.8 s   23.14 m    seguidor: COASTING
+ 244.0 s   23.15 m    seguidor: RECOVERING
+ 244.4 s   23.16 m    seguidor: DEGRADED
+ 244.5 s   23.16 m    seguidor: FOLLOWING
+ 244.8 s   23.18 m    seguidor: COASTING
+ 244.9 s   23.18 m    seguidor: FOLLOWING
+ 251.5 s   24.27 m    seguidor: COASTING
+ 251.5 s   24.28 m    seguidor: FOLLOWING
+ 252.4 s   24.40 m  cheguei em clique
+ 253.5 s   24.41 m  esperando um clique no RViz (2D Goal Pose em cima de um trecho)
