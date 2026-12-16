@@ -103,7 +103,7 @@ lê as marcas do mapa e escolhe o lado da busca.
 | Pasta | |
 |---|---|
 | [`Mecanica/`](Mecanica/) | CAD do robô como foi impresso (Fusion 360), medidas e as imagens acima (`renderiza.py`) |
-| [`Eletronica/`](Eletronica/) | pinagem, placa, esquemático |
+| [`Eletronica/`](Eletronica/) | pinagem e placa |
 | [`Softwares/Firmware_Ippo/`](Softwares/Firmware_Ippo/) | firmware do ESP32-S3 (PlatformIO): PID, odometria, menu, protocolo com CRC, proteções |
 | [`Softwares/ros2_ws/`](Softwares/ros2_ws/) | pilha ROS 2: percepção, controle, cabeça, mapeamento, navegação |
 | [`Softwares/gemeo_digital/`](Softwares/gemeo_digital/migo_gemeo/) | gêmeo digital (Gazebo) e simulador de mesa, calibrados pelo real |
@@ -119,9 +119,3 @@ python3 tools/analisa_corrida.py /tmp/corrida.csv
 ```
 
 Gazebo e robô: [`Softwares/ros2_ws/`](Softwares/ros2_ws/).
-
-> ⚠️ **Este robô anda de verdade.** Antes de armar a autonomia, garanta
-> espaço livre e saiba pará-lo: botão B1 longo (parada travada) ou desligar
-> a pilha; sem comando, o ESP32 zera os motores em 200 ms.
-
-[Licença MIT](LICENSE).

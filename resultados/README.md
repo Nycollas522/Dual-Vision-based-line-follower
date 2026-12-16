@@ -128,6 +128,5 @@ daqui que sai o `eficiencia_vy` 0,9 do simulador.
 | `volts`, `perfil`, `estop` | bateria, perfil de velocidade, parada de emergência |
 | `lat_pipe_ms`, `lat_ctrl_ms`, `fps`, `loop_ms` | latências e taxa de quadros |
 
-**Ao derivar taxas, reamostre a 20 ms primeiro.** As corridas de 10/09
-gravam a ~123 Hz e o controle roda a 50 Hz; derivar linha a linha infla a
-aceleração.
+As corridas de 10/09 foram gravadas a ~123 Hz; as outras, a cada quadro da
+câmera inferior. O controle roda a 50 Hz.

@@ -4,7 +4,6 @@
 |---|---|
 | [`Pinagem.md`](Pinagem.md) | **Pinagem atual** do ESP32-S3 e ligações da Raspberry Pi 5 (tirada do firmware) |
 | [`Placa_Inicial/`](Placa_Inicial/) | Primeira placa (perfurada), fotos de cima e de baixo |
-| [`Placa_V1/`](Placa_V1/) | Placa V1: esquemático (`.sch`) e layout — a adicionar |
 
 ## Arquitetura
 
@@ -16,6 +15,3 @@
 - **Comunicação**: USB/serial (CH343) a 921600 baud, protocolo de texto
   com CRC — descrito no [README do firmware](../Softwares/Firmware_Ippo/README.md).
 - **Alimentação**: LiPo 3S, com buck para os 5 V.
-
-Mudou um fio? Atualize `Softwares/Firmware_Ippo/include/Config.h` e o
-`Pinagem.md` juntos.

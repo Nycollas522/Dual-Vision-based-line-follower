@@ -125,5 +125,4 @@ python3 scripts/navega.py --mapa lab      # navega: destinos por clique no RViz
 - `lateral_error > 0` = linha à direita; `heading > 0` = linha
   inclinando para a direita; `wz > 0` = gira à esquerda (REP-103).
 - Distâncias medidas do **centro cinemático** (meio dos quatro eixos).
-  Medindo com régua da frente da carcaça, somar 126,5 mm.
 - Ordem das rodas em todos os vetores: FL, FR, RL, RR.
