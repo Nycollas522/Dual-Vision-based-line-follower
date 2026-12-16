@@ -320,7 +320,7 @@ line_perception_front:
     # frontal, 126,5 mm a frente do centro pelo CAD), nao do eixo: 7,8 cm
     # -> 0,2045. E o 0,253 de longe era de quando a ROI comecava na linha
     # 96; com roi_top 0.05 a borda de cima fica a ~30 cm da carcaca
-    # (medido pelo usuario) -> 0,4265. Com 0,253 a base de profundidade
+    # (medido com regua) -> 0,4265. Com 0,253 a base de profundidade
     # encolhia e o heading da superior saia ~4-5x maior (os "50-75 graus
     # nas quebras" e os "+14,7 graus numa reta"). Mesa, detector sobre
     # poses conhecidas: RMS heading 24 -> 1,1 graus, lateral 6,8 -> 1,9 mm.

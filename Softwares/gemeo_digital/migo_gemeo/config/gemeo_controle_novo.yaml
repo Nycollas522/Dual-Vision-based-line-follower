@@ -16,7 +16,7 @@ line_perception_front:
     turn_enabled: true
     perspective: true
     # obstaculo com a MESMA geometria do detector de linha (a medida
-    # pelo usuario em 27/09, no YAML do robo); ate ai ficava aqui a do
+    # com regua em 27/09, no YAML do robo); ate ai ficava aqui a do
     # modelo 3D, porque a do robo errava a profundidade (achado 2)
     obstacle_depth_near_m: 0.0
     obstacle_depth_far_m: 0.0
