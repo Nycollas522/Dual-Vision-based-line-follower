@@ -1,4 +1,4 @@
-# Robô seguidor de linha omnidirecional com visão dupla (ROS 2)
+# SIGO — robô seguidor de linha omnidirecional com visão dupla (ROS 2)
 
 Iniciação científica — **CEFET/RJ, Laboratório de Controle e Automação
 (LACEA)**
@@ -7,7 +7,7 @@ Costa Canella**
 
 <p align="center"><img src="imagens/robo_pista.jpg" alt="O robô seguindo a linha no laboratório" width="560"></p>
 
-Robô com **chassi mecanum 4×4** e **duas câmeras**: a inferior mede a
+O **SIGO** é um robô com **chassi mecanum 4×4** e **duas câmeras**: a inferior mede a
 linha a cada quadro; a superior, num servo pan, olha à frente para frear
 antes das quinas e decidir para que lado procurar quando a linha some. A
 **Raspberry Pi 5** roda visão e controle em **ROS 2 Jazzy**; um
