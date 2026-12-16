@@ -33,7 +33,7 @@ mais a verdade de chao em cada evento).
 
 Mapa, marcas e pontos: config/mapa_<nome>.yaml do robot_bringup, ou o
 ~/ros2_ws/mapas/mapa_<nome>.yaml que o mapeia.py gravou, ou um caminho.
-RViz: ros2 launch migo_gemeo monitor.launch.py real:=false rviz:=mapa
+RViz: ros2 launch sigo_gemeo monitor.launch.py real:=false rviz:=mapa
 """
 import argparse
 from collections import deque
@@ -474,7 +474,7 @@ def main():
     a = ap.parse_args()
     if a.sim and os.environ.get('ROS_DOMAIN_ID', '0') in ('', '0'):
         sys.exit('--sim no dominio ROS 0 (o do robo real): recusado. '
-                 'source Softwares/gemeo_digital/migo_gemeo/sim_env.sh')
+                 'source Softwares/gemeo_digital/sigo_gemeo/sim_env.sh')
     caminho = acha_mapa(a.mapa)
     mapa = Mapa.de_arquivo(caminho)
     for ob in a.objetivos:

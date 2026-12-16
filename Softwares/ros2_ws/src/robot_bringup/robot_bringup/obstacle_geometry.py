@@ -43,7 +43,7 @@ class ObstacleConfig:
     # Bloco minimo, em fracao da altura da ROI. Objeto tem ALTURA; o ramo de
     # saida de uma quina fechada tambem deixa fita horizontal larga, mas
     # ela ocupa poucas linhas (19 mm de chao). 0.18 zerou os falsos
-    # positivos das tres pistas da mesa (ver README do migo_gemeo).
+    # positivos das tres pistas da mesa (ver README do sigo_gemeo).
     min_rows: float = 0.18
     floor_rows: float = 0.15      # linhas de baixo usadas para medir o piso
     min_edge: float = 14.0        # salto de cinza em 3 px nas bordas do trecho

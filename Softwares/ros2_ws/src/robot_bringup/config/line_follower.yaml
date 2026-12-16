@@ -243,7 +243,7 @@ line_perception_bottom:
     max_heading_for_curvature: 0.30
     publish_compat_topics: true
     # Cruzamento (faixa atravessada no quadro) -> LineDetection.crossing.
-    # So serve com crossing_policy no seguidor. Ver migo_gemeo/README.
+    # So serve com crossing_policy no seguidor. Ver sigo_gemeo/README.
     crossing_enabled: false
     # I. Curva/quina A FRENTE -> LineDetection.turn_side/turn_distance:
     #    para onde a faixa foge da reta alem da ultima banda valida. So
@@ -254,7 +254,7 @@ line_perception_bottom:
     turn_min_offset_m: 0.03
     turn_min_rows: 3
     # J. Profundidade PINHOLE no lugar da interpolacao linear, com as
-    #    mesmas quatro medidas (achado 3 do migo_gemeo). Aqui a diferenca e
+    #    mesmas quatro medidas (achado 3 do sigo_gemeo). Aqui a diferenca e
     #    pequena (linear erra ate 4,6 mm no meio da ROI).
     perspective: false
 
@@ -324,7 +324,7 @@ line_perception_front:
     # encolhia e o heading da superior saia ~4-5x maior (os "50-75 graus
     # nas quebras" e os "+14,7 graus numa reta"). Mesa, detector sobre
     # poses conhecidas: RMS heading 24 -> 1,1 graus, lateral 6,8 -> 1,9 mm.
-    # Ver achado 2 no README do migo_gemeo. As larguras ja batiam.
+    # Ver achado 2 no README do sigo_gemeo. As larguras ja batiam.
     depth_near_m: 0.2045
     depth_far_m: 0.4265
     # Medidos na imagem pela fita de 20 mm, nas bordas da ROI:
@@ -628,7 +628,7 @@ line_follower_node:
     # Cada chave abaixo foi medida no simulador de mesa (mesma percepcao,
     # controlador e cabeca do robo, fisica e cameras calibradas contra as
     # corridas de 24/09). CONFIRMAR NO ROBO, uma por corrida, na ordem da
-    # tabela "O que confirmar no robo" do README do migo_gemeo.
+    # tabela "O que confirmar no robo" do README do sigo_gemeo.
     #
     # A. LADO DA RECUPERACAO por evidencia DECISIVA (|linha projetada|
     #    >= isto), e a mais recente vence (inferior x superior). Mesa:

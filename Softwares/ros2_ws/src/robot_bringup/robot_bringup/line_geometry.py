@@ -70,7 +70,7 @@ class CameraGeometry:
     # PERSPECTIVA (27/09/2026). Com false, profundidade e largura sao
     # interpoladas LINEARMENTE na linha da imagem -- errado para uma
     # camera inclinada: na superior (40 graus) o meio da ROI saia ~4 cm
-    # longe demais (achado 3 do migo_gemeo). Numa camera pinhole sobre
+    # longe demais (achado 3 do sigo_gemeo). Numa camera pinhole sobre
     # chao plano a largura vista e proporcional a distancia ao longo do
     # eixo optico, que e AFIM na profundidade; entao as mesmas quatro
     # medidas de regua fixam a homografia linha -> profundidade:

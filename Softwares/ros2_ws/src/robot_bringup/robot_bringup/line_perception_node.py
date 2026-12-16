@@ -108,7 +108,7 @@ class LinePerceptionNode(Node):
         # Obstaculo sobre a pista (so faz sentido na camera superior).
         # Geometria propria: 0.0 = usa a mesma do detector de linha. Na
         # superior o YAML do robo tem depth_far inconsistente (ver README
-        # do migo_gemeo), e a distancia do obstaculo depende dela.
+        # do sigo_gemeo), e a distancia do obstaculo depende dela.
         self.declare_parameter('obstacle_enabled', False)
         self.declare_parameter('obstacle_depth_near_m', 0.0)
         self.declare_parameter('obstacle_depth_far_m', 0.0)

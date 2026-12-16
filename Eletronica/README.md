@@ -13,5 +13,5 @@
   LED e buzzer. Corta os motores sozinho se a comunicação com o Pi cair
   (200 ms) ou se a bateria ficar crítica.
 - **Comunicação**: USB/serial (CH343) a 921600 baud, protocolo de texto
-  com CRC — descrito no [README do firmware](../Softwares/Firmware_Ippo/README.md).
+  com CRC — descrito no [README do firmware](../Softwares/Firmware_SIGO/README.md).
 - **Alimentação**: LiPo 3S, com buck para os 5 V.

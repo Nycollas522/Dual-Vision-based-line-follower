@@ -1,0 +1,57 @@
+# ros_gz_bridge - gemeo digital do SIGO
+- ros_topic_name: /clock
+  gz_topic_name: /clock
+  ros_type_name: rosgraph_msgs/msg/Clock
+  gz_type_name: gz.msgs.Clock
+  direction: GZ_TO_ROS
+
+# cameras (640x480 a 30 Hz; mesmos nomes do robo real)
+- ros_topic_name: /cam_bottom/image_raw
+  gz_topic_name: /cam_bottom/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: /cam_bottom/camera_info
+  gz_topic_name: /cam_bottom/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+- ros_topic_name: /cam_front/image_raw
+  gz_topic_name: /cam_front/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: /cam_front/camera_info
+  gz_topic_name: /cam_front/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+
+# movimento (so o sim_bridge_node fala com estes)
+- ros_topic_name: /sim/cmd_vel
+  gz_topic_name: /model/sigo/cmd_vel
+  ros_type_name: geometry_msgs/msg/Twist
+  gz_type_name: gz.msgs.Twist
+  direction: ROS_TO_GZ
+- ros_topic_name: /sim/pan_cmd
+  gz_topic_name: /model/sigo/pan_cmd
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: /sim/odom_gz
+  gz_topic_name: /model/sigo/odometry
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS
+- ros_topic_name: /joint_states
+  gz_topic_name: /model/sigo/joint_state
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
+  direction: GZ_TO_ROS
+
+# verdade de chao (pose do corpo no mundo) -- so metrica, nunca vai para a pilha
+- ros_topic_name: /sim/ground_truth
+  gz_topic_name: /model/sigo/ground_truth
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS

@@ -22,7 +22,7 @@ em cada juncao (crossing_policy do seguidor) e anota o que viu
      ~/ros2_ws/mapas/mapa_<nome>.yaml (mesmo formato do config/mapa_*.yaml),
      pronto para o navega.py --mapa <nome>.
 
-RViz (frame "mapa"): ros2 launch migo_gemeo monitor.launch.py real:=false rviz:=mapa
+RViz (frame "mapa"): ros2 launch sigo_gemeo monitor.launch.py real:=false rviz:=mapa
 -- juncoes, trechos, ramos ainda abertos (vermelho) e o trecho em curso.
 """
 import argparse
@@ -86,7 +86,7 @@ def main():
     a = ap.parse_args()
     if a.sim and os.environ.get('ROS_DOMAIN_ID', '0') in ('', '0'):
         sys.exit('--sim no dominio ROS 0 (o do robo real): recusado. '
-                 'source Softwares/gemeo_digital/migo_gemeo/sim_env.sh')
+                 'source Softwares/gemeo_digital/sigo_gemeo/sim_env.sh')
     saida = os.path.join(os.path.expanduser(a.saida), 'mapa_%s.yaml' % a.nome)
     # mapa incompleto (interrompido, tempo) nao apaga um mapa completo de mesmo
     # nome: 09/10 16:53 um mapeamento parcial gravou por cima do mapa bom

@@ -2,7 +2,7 @@
 
 | Pasta | O que é |
 |---|---|
-| [`Base_Mecanum/`](Base_Mecanum/) | CAD do robô (Fusion 360, `chassi migo base.f3d`) e exportações |
+| [`Base_Mecanum/`](Base_Mecanum/) | CAD do robô (Fusion 360, `chassi sigo base.f3d`) e exportações |
 | [`Chassi_V1/`](Chassi_V1/) | Carroceria impressa: requisitos e histórico |
 | [`imagens/`](imagens/) | Renderizações das peças STL montadas (`python3 Mecanica/renderiza.py`) |
 

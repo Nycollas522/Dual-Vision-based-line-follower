@@ -1,6 +1,6 @@
 # Pinagem atual
 
-Pinos como o firmware usa ([`Config.h`](../Softwares/Firmware_Ippo/include/Config.h)).
+Pinos como o firmware usa ([`Config.h`](../Softwares/Firmware_SIGO/include/Config.h)).
 
 ## Visão geral
 

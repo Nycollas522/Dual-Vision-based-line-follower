@@ -12,4 +12,4 @@ BR (desvio, t7), RG (corda, t8), -B (volta de fora, t9).
 | `mapeia_20261009_153232.*` | J5 que passava sem ser vista; giro 0,3 m antes da J3 |
 | `mapeia_20261009_165341.*` | J5 de novo; T do fim da volta de fora atravessado; RR da mesa |
 
-Replay: `python3 Softwares/gemeo_digital/migo_gemeo/tools/replay_mapeamento.py mapeia_*.csv`.
+Replay: `python3 Softwares/gemeo_digital/sigo_gemeo/tools/replay_mapeamento.py mapeia_*.csv`.

@@ -39,7 +39,7 @@ cam_front ───► line_perception_front ───► /line_front/detection 
 
 `/cmd_vel` (joystick) entra direto no `motor_serial_node`, que escolhe
 entre teleoperação e autonomia por `/autonomy/state`. O protocolo serial
-está no [README do firmware](../Firmware_Ippo/README.md#serial--protocolo-2).
+está no [README do firmware](../Firmware_SIGO/README.md#serial--protocolo-2).
 
 ## Pacotes e módulos
 

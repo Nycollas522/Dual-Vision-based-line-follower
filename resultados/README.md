@@ -15,11 +15,11 @@ principal.
   duas câmeras, o comando, a odometria do firmware, a velocidade de cada
   roda, o estado do seguidor e a bateria.
 - As métricas saem sempre da mesma ferramenta,
-  [`analisa_corrida.py`](../Softwares/gemeo_digital/migo_gemeo/tools/analisa_corrida.py),
+  [`analisa_corrida.py`](../Softwares/gemeo_digital/sigo_gemeo/tools/analisa_corrida.py),
   que também mede as corridas do simulador.
 
 ```bash
-cd Softwares/gemeo_digital/migo_gemeo
+cd Softwares/gemeo_digital/sigo_gemeo
 python3 tools/analisa_corrida.py ../../../resultados/corridas/corrida_20261005_133343.csv
 python3 ../../../resultados/gera_figuras.py     # refaz resultados/figuras/
 ```

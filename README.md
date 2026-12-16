@@ -104,16 +104,16 @@ lê as marcas do mapa e escolhe o lado da busca.
 |---|---|
 | [`Mecanica/`](Mecanica/) | CAD do robô como foi impresso (Fusion 360), medidas e as imagens acima (`renderiza.py`) |
 | [`Eletronica/`](Eletronica/) | pinagem e placa |
-| [`Softwares/Firmware_Ippo/`](Softwares/Firmware_Ippo/) | firmware do ESP32-S3 (PlatformIO): PID, odometria, menu, protocolo com CRC, proteções |
+| [`Softwares/Firmware_SIGO/`](Softwares/Firmware_SIGO/) | firmware do ESP32-S3 (PlatformIO): PID, odometria, menu, protocolo com CRC, proteções |
 | [`Softwares/ros2_ws/`](Softwares/ros2_ws/) | pilha ROS 2: percepção, controle, cabeça, mapeamento, navegação |
-| [`Softwares/gemeo_digital/`](Softwares/gemeo_digital/migo_gemeo/) | gêmeo digital (Gazebo) e simulador de mesa, calibrados pelo real |
+| [`Softwares/gemeo_digital/`](Softwares/gemeo_digital/sigo_gemeo/) | gêmeo digital (Gazebo) e simulador de mesa, calibrados pelo real |
 | [`resultados/`](resultados/) | corridas (CSV), cadernos, figuras |
 | [`imagens/`](imagens/) | fotos do robô na pista do laboratório |
 
 ## Rodando sem o robô
 
 ```bash
-cd Softwares/gemeo_digital/migo_gemeo
+cd Softwares/gemeo_digital/sigo_gemeo
 python3 tools/mesa.py --duracao 180 --csv /tmp/corrida.csv   # uma corrida, só Python
 python3 tools/analisa_corrida.py /tmp/corrida.csv
 ```

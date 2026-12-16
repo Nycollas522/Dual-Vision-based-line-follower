@@ -1,0 +1,11 @@
+# OVERLAY SO DO GEMEO -- variante "camera real": modelo sigo_camreal*, com
+# a camera inferior recuada 36,5 mm para ver 0,098 -> 0,163 m como o
+# line_follower.yaml do robo. Os numeros do YAML do robo ja servem
+# (RMS lateral 0,97 mm, heading 1,7 graus, tools/calibra_geometria.py),
+# entao este overlay so os repete, para ficar explicito.
+line_perception_bottom:
+  ros__parameters:
+    depth_near_m: 0.0980
+    depth_far_m: 0.1630
+    width_near_m: 0.0776
+    width_far_m: 0.1002

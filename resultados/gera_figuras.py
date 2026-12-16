@@ -4,7 +4,7 @@
     python3 resultados/gera_figuras.py
 
 Usa as mesmas metricas da ferramenta de analise do projeto
-(Softwares/gemeo_digital/migo_gemeo/migo_gemeo/metricas.py).
+(Softwares/gemeo_digital/sigo_gemeo/sigo_gemeo/metricas.py).
 """
 import os
 import sys
@@ -15,8 +15,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(AQUI, '..', 'Softwares', 'gemeo_digital', 'migo_gemeo'))
-from migo_gemeo import metricas as M  # noqa: E402
+sys.path.insert(0, os.path.join(AQUI, '..', 'Softwares', 'gemeo_digital', 'sigo_gemeo'))
+from sigo_gemeo import metricas as M  # noqa: E402
 
 CORRIDAS = os.path.join(AQUI, 'corridas')
 SAIDA = os.path.join(AQUI, 'figuras')

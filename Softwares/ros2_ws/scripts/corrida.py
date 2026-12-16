@@ -56,7 +56,7 @@ SIM = '--sim' in sys.argv
 # se ele estiver na mesma rede. O gemeo roda no seu proprio dominio.
 if SIM and os.environ.get('ROS_DOMAIN_ID', '0') in ('', '0'):
     sys.exit('--sim no dominio ROS 0 (o do robo real): recusado. '
-             'source Softwares/gemeo_digital/migo_gemeo/sim_env.sh')
+             'source Softwares/gemeo_digital/sigo_gemeo/sim_env.sh')
 _DIR =next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--dir=')), None)
 if '--dir' in sys.argv:
     _DIR = sys.argv[sys.argv.index('--dir') + 1]

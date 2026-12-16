@@ -692,7 +692,7 @@ class ControllerConfig:
     # superior dava lateral -9 mm = lado ESQUERDO, e no corpo a linha
     # estava a +21 mm; a quina de 70 graus a direita que veio 1 s depois
     # foi buscada para a esquerda por 9,6 s. So valia com a geometria da
-    # superior certa (achado 2 do migo_gemeo).
+    # superior certa (achado 2 do sigo_gemeo).
     preview_pan_compensation: bool = False
     head_pan_axis_x_m: float = 0.0957
     # Papel VELOCIDADE com a cabeca girada: usa o heading do preview no

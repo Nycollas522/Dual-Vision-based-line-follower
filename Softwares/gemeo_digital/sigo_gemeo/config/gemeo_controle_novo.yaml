@@ -1,0 +1,48 @@
+# CONTROLE NOVO (27/09/2026) -- tudo o que foi medido no simulador de mesa
+# e no gemeo, ligado de uma vez. No gemeo:
+#   ros2 launch sigo_gemeo gemeo.launch.py pilha:=true \
+#       params_extra:=$(ros2 pkg prefix sigo_gemeo)/share/sigo_gemeo/config/gemeo_controle_novo.yaml
+#   python3 tools/mesa.py --extra config/gemeo_controle_novo.yaml
+# Para o ROBO: NAO copiar tudo de uma vez. Ver a sequencia de corridas no
+# README do sigo_gemeo ("O que confirmar no robo"), uma chave por corrida.
+line_perception_bottom:
+  ros__parameters:
+    crossing_enabled: true
+    turn_enabled: true           # curva/quina a frente
+    perspective: true            # profundidade pinhole (achado 3)
+line_perception_front:
+  ros__parameters:
+    obstacle_enabled: true
+    turn_enabled: true
+    perspective: true
+    # obstaculo com a MESMA geometria do detector de linha (a medida
+    # com regua em 27/09, no YAML do robo); ate ai ficava aqui a do
+    # modelo 3D, porque a do robo errava a profundidade (achado 2)
+    obstacle_depth_near_m: 0.0
+    obstacle_depth_far_m: 0.0
+    obstacle_width_near_m: 0.0
+    obstacle_width_far_m: 0.0
+line_follower_node:
+  ros__parameters:
+    recovery_side_min_m: 0.010
+    # o 3.0 do YAML do robo compensa o controle ATUAL pela geometria nova
+    # da superior; com o pivo so custa volta (ver line_follower.yaml)
+    preview_speed_gain: 1.0
+    corner_pivot_enabled: true
+    vy_gain: 0.5
+    vy_max: 0.04
+    preview_loss_brake: true
+    gap_crossing_enabled: true
+    recovery_sweep_deg: 120.0
+    crossing_policy: reto
+    avoid_enabled: true
+    # 27/09 (2a rodada, geometria medida da superior)
+    preview_pan_compensation: true   # lado da busca pela superior no corpo
+    turn_ahead_enabled: true         # lado/pivo pela curva vista a frente
+    corner_stop_lag_s: 0.18          # frenagem descontada no pivo pela curva
+    avoid_front_m: 0.145             # re ate a folga antes do lado
+    avoid_prebrake: true             # freia no primeiro quadro com objeto
+    # 27/09 (notebook): vao reconhecido ja em COASTING. Gazebo teste_obst,
+    # 180 s: sem ele SAFE_STOP no 1o vao (2,0 m); com ele 36,6 m, 0 SAFE,
+    # 4/4 vaos (2 pelo caminho tardio). Mesa: identico a base (nao dispara).
+    gap_late_enabled: true

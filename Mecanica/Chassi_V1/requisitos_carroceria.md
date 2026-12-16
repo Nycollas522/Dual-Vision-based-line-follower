@@ -2,7 +2,7 @@
 
 Requisitos usados para projetar a estrutura protetora (chassi +
 carroceria) impressa em setembro/2026. O resultado é o CAD
-[`../Base_Mecanum/chassi migo base.f3d`](../Base_Mecanum/) (versão 113,
+[`../Base_Mecanum/chassi sigo base.f3d`](../Base_Mecanum/) (versão 113,
 estado impresso). As medidas foram medidas com régua ou tiradas do
 firmware.
 

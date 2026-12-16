@@ -3,7 +3,7 @@
 
     python3 Mecanica/renderiza.py        # grava Mecanica/imagens/*.png
 
-Posicoes das pecas: urdf/migo.urdf do migo_gemeo (gerado do Fusion 360).
+Posicoes das pecas: urdf/sigo.urdf do sigo_gemeo (gerado do Fusion 360).
 Faixas no chao: regiao que cada camera mede, pelas profundidades e larguras
 medidas com regua no robo (config/line_follower.yaml).
 """
@@ -16,7 +16,7 @@ import yaml
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-GEMEO = os.path.join(RAIZ, 'Softwares', 'gemeo_digital', 'migo_gemeo')
+GEMEO = os.path.join(RAIZ, 'Softwares', 'gemeo_digital', 'sigo_gemeo')
 YAML = os.path.join(RAIZ, 'Softwares', 'ros2_ws', 'src', 'robot_bringup', 'config',
                     'line_follower.yaml')
 SAIDA = os.path.join(AQUI, 'imagens')
@@ -30,7 +30,7 @@ MAGENTA = (0.85, 0.25, 0.60)
 
 def _pecas(pan_rad=0.0):
     """(arquivo STL, cor, matriz 4x4 no mundo) de cada peca visual."""
-    raiz = ET.parse(os.path.join(GEMEO, 'urdf', 'migo.urdf')).getroot()
+    raiz = ET.parse(os.path.join(GEMEO, 'urdf', 'sigo.urdf')).getroot()
     juntas = {}
     for j in raiz.findall('joint'):
         o = j.find('origin')
