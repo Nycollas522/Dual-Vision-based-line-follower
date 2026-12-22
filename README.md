@@ -72,7 +72,9 @@ Dados, cadernos de laboratório e como refazer cada número:
 
 ## O robô
 
-<p align="center"><img src="Mecanica/imagens/robo_3_4.png" alt="O robô, renderizado a partir do CAD" width="520"></p>
+| Frente: câmera superior no servo e inferior no nariz | De lado | De cima |
+|---|---|---|
+| <img src="imagens/foto_frente.jpg" alt="Robô de frente" width="290"> | <img src="imagens/foto_lado.jpg" alt="Robô de lado" width="290"> | <img src="imagens/foto_3_4.jpg" alt="Robô visto de cima" width="250"> |
 
 <p align="center"><img src="Mecanica/imagens/robo_estrutura.png" alt="Estrutura do robô" width="860"></p>
 
